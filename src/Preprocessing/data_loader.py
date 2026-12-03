@@ -25,17 +25,15 @@ def parse_spans(value):
     return parsed
 
 
+def load_partition(data_dir, partition):
+    """Load one source partition so development can leave test data unopened."""
+    if partition not in {"train", "test"}:
+        raise ValueError("Expected train or test partition")
+    df = pd.read_parquet(Path(data_dir) / f"{partition}.parquet")
+    df["parsed_spans"] = df["spans"].apply(parse_spans)
+    return df
+
+
 def load_data(data_dir):
-    """
-    Load training and test Parquet files,
-    and parse their annotation columns.
-    """
-    data_dir = Path(data_dir)
-
-    train_df = pd.read_parquet(data_dir / "train.parquet")
-    test_df = pd.read_parquet(data_dir / "test.parquet")
-
-    for df in (train_df, test_df):
-        df["parsed_spans"] = df["spans"].apply(parse_spans)
-
-    return train_df, test_df
+    """Load both source partitions for existing preprocessing callers."""
+    return load_partition(data_dir, "train"), load_partition(data_dir, "test")

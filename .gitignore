@@ -5,3 +5,7 @@ data/
 .venv/
 .ipynb_checkpoints/
 .env
+
+# Local model and experiment artifacts
+runs/
+*.crfsuite

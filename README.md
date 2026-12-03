@@ -6,3 +6,11 @@ PrivacyShield is a PII detection system built to address this. It identifies the
 
 
 
+
+## CRF baseline
+
+The word-level CRF detects typed PII spans using the existing tokenizer and
+BIO alignment. The experiment separates development from held-out evaluation.
+See [the experiment notebook](code/03_CRF_Baseline.ipynb) and
+[the CRF protocol](docs/crf_baseline.md) for commands, model intuition,
+alignment diagnostics, and the shared scorer for other models.
