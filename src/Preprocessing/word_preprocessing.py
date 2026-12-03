@@ -4,6 +4,7 @@ Tokenization and vocabulary building utilities for PrivacyShield.
 """
 
 import re
+from bisect import bisect_left, bisect_right
 from collections import Counter
 
 TOKEN_PATTERN = re.compile(r"[^\W_]+|_|[^\w\s]")
@@ -66,64 +67,46 @@ def build_vocab(texts, min_freq=2, max_vocab_size=None):
 
 
 def align_word_bio(text, parsed_spans):
-    """
-    Align character-level PII annotations with word-level tokens
-    using BIO labels.
+    """Return tokens, BIO labels and skipped count for existing callers."""
+    tokens, _, labels, outcomes = align_word_bio_with_offsets(text, parsed_spans)
+    skipped = sum(status not in {"exact", "partial_boundary"} for _, status in outcomes)
+    return tokens, labels, skipped
 
-    Returns:
-        tokens: List of tokens.
-        labels: BIO label for each token.
-        skipped_spans: Number of annotations that could not be aligned.
-    """
 
+def align_word_bio_with_offsets(text, parsed_spans):
+    """Return tokens, offsets, BIO labels and (entity type, outcome) per annotation.
+
+    Process annotations by start and end offset. The first accepted annotation
+    owns each token. Assign BIO to intersecting tokens, recording any change
+    in either boundary, including whitespace trims.
+    """
     tokens, offsets = tokenize_with_offsets(text)
     labels = ["O"] * len(tokens)
+    token_starts = [start for start, _ in offsets]
+    token_ends = [end for _, end in offsets]
+    outcomes = []
+    last_accepted_end = 0
 
-    skipped_spans = 0
-    accepted_spans = []
-
-    for span in sorted(
-        parsed_spans,
-        key=lambda s: (s["start"], s["end"])
-    ):
-        start = span["start"]
-        end = span["end"]
-        entity_type = span["label"]
-
-        # Validate character positions
+    for span in sorted(parsed_spans, key=lambda s: (s["start"], s["end"])):
+        start, end, entity_type = span["start"], span["end"], span["label"]
         if not (0 <= start < end <= len(text)):
-            skipped_spans += 1
-            continue
+            status = "invalid_offsets"
+        elif start < last_accepted_end:
+            status = "overlapping_annotation"
+        else:
+            first = bisect_right(token_ends, start)
+            stop = bisect_left(token_starts, end)
+            if first >= stop:
+                status = "no_intersecting_token"
+            elif labels[first] != "O":
+                status = "token_conflict"
+            else:
+                labels[first] = f"B-{entity_type}"
+                for i in range(first + 1, stop):
+                    labels[i] = f"I-{entity_type}"
+                last_accepted_end = end
+                aligned = (offsets[first][0], offsets[stop - 1][1])
+                status = "exact" if aligned == (start, end) else "partial_boundary"
+        outcomes.append((entity_type, status))
 
-        # Skip conflicting overlapping annotations
-        if any(
-            start < prev_end and end > prev_start
-            for prev_start, prev_end in accepted_spans
-        ):
-            skipped_spans += 1
-            continue
-
-        # Find tokens that intersect the annotation
-        token_indices = [
-            i for i, (t_start, t_end) in enumerate(offsets)
-            if t_start < end and t_end > start
-        ]
-
-        if not token_indices:
-            skipped_spans += 1
-            continue
-
-        # Prevent assigning two labels to the same token
-        if any(labels[i] != "O" for i in token_indices):
-            skipped_spans += 1
-            continue
-
-        # Assign BIO labels
-        for j, i in enumerate(token_indices):
-            prefix = "B" if j == 0 else "I"
-            labels[i] = f"{prefix}-{entity_type}"
-
-        accepted_spans.append((start, end))
-
-    return tokens, labels, skipped_spans
-
+    return tokens, offsets, labels, outcomes
