@@ -14,9 +14,9 @@ def train_crf(frame, model_path, *, feature_set="full", c1=0.1, c2=0.1, max_iter
     """Fit a document-level linear-chain CRF from the training partition."""
     model_path = Path(model_path)
     model_path.parent.mkdir(parents=True, exist_ok=True)
-    trainer = pycrfsuite.Trainer(algorithm="lbfgs", verbose=False)
+    trainer = pycrfsuite.Trainer(algorithm="l2sgd", verbose=True)
     trainer.set_params({
-        "c1": c1, "c2": c2, "max_iterations": max_iterations,
+        "c2": c2, "max_iterations": max_iterations,
         "feature.possible_transitions": True,
     })
 
