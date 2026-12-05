@@ -129,8 +129,12 @@ def develop(data_dir, run_dir, feature_sets, *, max_iterations=50, c1=None, c2=0
         optimizer, c1=c1, c2=c2, max_iterations=max_iterations, eta=eta,
         min_feature_frequency=min_feature_frequency,
     )
+    if verbose:
+        print("Loading the development source", flush=True)
     source = load_partition(data_dir, "train", columns=FIT_COLUMNS)
+    del source["spans"]  # The parsed objects are sufficient for training and auditing.
     train, validation, duplicates = development_split(source)
+    del source
     if max_train_groups is not None:
         uids = train["uid"].drop_duplicates()
         keep = uids.sample(n=min(len(uids), max_train_groups), random_state=SPLIT_SEED)
@@ -139,6 +143,9 @@ def develop(data_dir, run_dir, feature_sets, *, max_iterations=50, c1=None, c2=0
 
     # Use a fresh directory so multiple runs cannot overwrite a frozen selection.
     run_dir.mkdir(parents=True, exist_ok=False)
+    if verbose:
+        print(f"Auditing alignment for {len(train):,} fit and {len(validation):,} validation documents",
+              flush=True)
     report = {
         "split": {"seed": SPLIT_SEED, "validation_fraction": VALIDATION_FRACTION,
                   "excluded_train_duplicate_text_rows": duplicates,
@@ -157,6 +164,8 @@ def develop(data_dir, run_dir, feature_sets, *, max_iterations=50, c1=None, c2=0
     _write_json(run_dir / "configuration.json", report)
     for feature_set in feature_sets:
         model_path = run_dir / f"{feature_set}.crfsuite"
+        if verbose:
+            print(f"Fitting {feature_set} with {optimizer}", flush=True)
         start = monotonic()
         training = train_crf(
             train, model_path, feature_set=feature_set, optimizer=optimizer,
@@ -164,6 +173,8 @@ def develop(data_dir, run_dir, feature_sets, *, max_iterations=50, c1=None, c2=0
             min_feature_frequency=min_feature_frequency, verbose=verbose,
         )
         training["seconds"] = monotonic() - start
+        if verbose:
+            print(f"Scoring {feature_set} on validation", flush=True)
         start = monotonic()
         validation_scores = _score(validation, model_path, feature_set, score_workers)
         trial = {"training": training, "validation": validation_scores,
@@ -171,6 +182,8 @@ def develop(data_dir, run_dir, feature_sets, *, max_iterations=50, c1=None, c2=0
                  "model_sha256": _digest(model_path)}
         _write_json(run_dir / f"{feature_set}.json", trial)
         if score_train:
+            if verbose:
+                print(f"Scoring {feature_set} on training", flush=True)
             start = monotonic()
             trial["training_scores"] = _score(train, model_path, feature_set, score_workers)
             trial["training_score_seconds"] = monotonic() - start
