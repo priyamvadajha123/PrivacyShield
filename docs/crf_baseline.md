@@ -43,9 +43,9 @@ A linear-chain CRF scores a candidate tag sequence as the sum of token-level
 feature weights and transition weights between neighboring tags. It turns that
 score into a conditional probability by exponentiating and normalizing over
 all tag sequences for the same input. CRFsuite uses dynamic programming for the
-normalizer and Viterbi decoding for the highest-scoring tag sequence. L-BFGS
+normalizer and Viterbi decoding for the highest-scoring tag sequence. L-BFGS or L2-SGD
 fits the weights by maximizing conditional log-likelihood with L1 and L2
-regularization. L1 encourages sparse weights and L2 shrinks large weights.
+regularization. L-BFGS can use both penalties. L2-SGD uses L2 only. L1 encourages sparse weights and L2 shrinks large weights.
 Training uses string BIO tags directly. The existing label mapping is built
 from fit annotations for reporting and interoperability. It can include tags
 that the fitted model never sees, which is why the report separately lists the
@@ -140,22 +140,71 @@ model = CRFPredictor(run / f"{feature_set}.crfsuite", feature_set)
 spans = model.predict_spans("Contact: Sample Person")
 ```
 
-## Experiment status
+## Dataset and validation alignment
 
-Eight automated tests and a separate local synthetic Parquet run exercised
-alignment, exact scoring, fit, persistence, all four ablations and held-out
-evaluation. The synthetic fixture has repeated UID groups, deliberately
-distinct training/test IDs and simple token-shape cues. All variants scored
-1.00 validation micro F1 over 16 annotated spans; the selected `full` model
-scored 1.00 held-out micro F1 over 12 spans. These are smoke-test results from
-a small hand-built fixture. They establish pipeline correctness for the tested
-cases and carry no evidence about Nemotron performance or the comparative
-value of the feature groups. Full-corpus training, ablation, alignment counts,
-per-class results and final test scoring are pending access to the Parquet files.
+The supplied Parquet files each contain 100,000 documents. Dataset SHA-256
+hashes and Python package versions are recorded in the
+[aggregate results](crf_optimization_results.json). The evaluation environment
+had nine visible CPU cores, 9.7 GiB of RAM, and 19 GiB of free workspace
+storage at startup. Training is single-process in the native library. Running
+several trials concurrently affects elapsed time.
 
-A separate controlled validation-only experiment used 50 UID groups, each
-with the same value observed after two different cue words that determine
-its label. The validation fold contained 20 entities. Full features scored
-1.00 micro F1, and each ablation scored 0.50. This checks that lexical neighbor
-features resolve an ambiguity deliberately built into the fixture. The test
-suite reproduces both synthetic experiments.
+The existing UID-grouped split produced 80,000 fit documents and 20,000
+validation documents with zero exact text copies across the split. Validation
+contained 165,034 gold spans. The word aligner preserved 164,736 exactly,
+accepted 287 with shifted boundaries, and skipped 11 (nine annotation
+overlaps and two token conflicts). The gold BIO round trip had 0.998228
+micro F1, with 177 documents containing an alignment failure. The most
+affected class was occupation, with 173 exact-match misses. Gold support was
+uneven, from 461 unique IDs to 17,003 company names, motivating macro
+metrics alongside micro scores.
+
+The existing synthetic fixtures remain in the test suite for engineering
+verification. The checked-in experiment scores come from the uploaded
+Nemotron data.
+
+## Optimizer and diagnostic runs
+
+`--optimizer lbfgs` supports `--c1` and `--c2`. L2-SGD
+supports `--c2` and rejects `--c1`. Without `--eta`, L2-SGD
+uses native learning-rate calibration. With `--eta 0.005`, it attempts
+one calibration trial starting at 0.005, then applies the native decay
+schedule. Use `--verbose` to capture the selected rate, per-epoch losses,
+and native calibration warnings. The report records parameters read back
+from the configured trainer. SGD shuffles internally and the Python binding
+does not expose a seed, so reruns can vary even with identical data,
+partitioning, and settings. Model hashes identify the artifacts that were
+actually scored.
+
+The optimizer changes across the historical experiments were accompanied
+by a regularization change. L2-SGD minimizes conditional negative
+log-likelihood with L2 regularization. In CRFsuite, its update rate is
+`eta(t) = 1 / (lambda * (t0 + t))` where `lambda = 2 * c2 / N`.
+For identical initial rates, increasing N weakens the decay per update,
+while providing more updates per epoch. A rate that calibrates successfully
+on the calibration sample can still be too large for the variety of
+documents encountered during training. Inspect the loss trace and predicted
+positive count together. The native trainer restores the weights from the
+epoch with lowest online loss, a criterion that differs from validation
+entity F1. A dominant outside tag makes token accuracy particularly weak
+evidence of PII detection.
+
+The largest real-data runs are CPU and memory intensive. Each training
+instance is stored in the native trainer. The loader projects only text,
+UID and spans for CRF development. Inference can parallelize over documents
+with `--score-workers` while preserving document order and scorer semantics.
+The configuration and each completed validation trial are written
+incrementally. A fresh run directory is required for every invocation.
+Capture stdout and stderr in an ignored log to preserve the in-flight native
+optimizer trace.
+
+Example diagnostic runs. All use the same 20,000-document validation fold.
+
+```bash
+mkdir -p runs/optimization
+export OPENBLAS_NUM_THREADS=1
+python -u -m src.Models.crf_experiment develop --data-dir data --run-dir runs/optimization/250-lbfgs --features full --max-train-groups 250 --max-iterations 10 --optimizer lbfgs --c1 0 --score-train --verbose > runs/optimization/250-lbfgs.log 2>&1
+python -u -m src.Models.crf_experiment develop --data-dir data --run-dir runs/optimization/250-auto --features full --max-train-groups 250 --max-iterations 10 --optimizer l2sgd --score-train --verbose > runs/optimization/250-auto.log 2>&1
+python -u -m src.Models.crf_experiment develop --data-dir data --run-dir runs/optimization/250-eta --features full --max-train-groups 250 --max-iterations 10 --optimizer l2sgd --eta 0.005 --score-train --verbose > runs/optimization/250-eta.log 2>&1
+python -u -m src.Models.crf_experiment develop --data-dir data --run-dir runs/optimization/5000-eta005 --features full --max-train-groups 5000 --max-iterations 5 --optimizer l2sgd --eta 0.005 --score-train --score-workers 3 --verbose > runs/optimization/5000-eta005.log 2>&1
+```

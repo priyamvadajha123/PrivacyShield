@@ -14,3 +14,8 @@ BIO alignment. The experiment separates development from held-out evaluation.
 See [the experiment notebook](code/03_CRF_Baseline.ipynb) and
 [the CRF protocol](docs/crf_baseline.md) for commands, model intuition,
 alignment diagnostics, and the shared scorer for other models.
+
+The [optimization results](docs/crf_optimization_results.json) contain measured
+Nemotron validation trials, fit and inference timings, and alignment counts.
+See the protocol for matched optimizer comparisons, the held-out test gate,
+and how to reproduce the feature ablations.

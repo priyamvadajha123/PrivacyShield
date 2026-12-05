@@ -5,7 +5,7 @@ import unittest
 
 import pandas as pd
 
-from src.Models.crf import CRFPredictor
+from src.Models.crf import CRFPredictor, optimizer_parameters
 from src.Models.crf_experiment import alignment_report, develop, development_split, evaluate_held_out
 from src.Models.crf_features import FEATURE_SETS, document_features
 from src.Preprocessing.word_preprocessing import align_word_bio, align_word_bio_with_offsets
@@ -91,6 +91,29 @@ class AlignmentTests(unittest.TestCase):
 
 
 class ExperimentTests(unittest.TestCase):
+    def test_optimizer_parameters_and_feature_scaling(self):
+        self.assertEqual(optimizer_parameters("lbfgs", c1=0)["c1"], 0)
+        params = optimizer_parameters("l2sgd", eta=0.005, c2=1)
+        self.assertNotIn("c1", params)
+        self.assertEqual(params["calibration.eta"], 0.005)
+        self.assertEqual(params["calibration.max_trials"], 1)
+        with self.assertRaises(ValueError):
+            optimizer_parameters("l2sgd", c1=0)
+        with self.assertRaises(ValueError):
+            optimizer_parameters("lbfgs", eta=0.005)
+        self.assertEqual(document_features(["a" * 100])[0]["length"], 1.0)
+
+    def test_sgd_reports_applied_parameters_and_reproduces_scores(self):
+        with TemporaryDirectory() as root:
+            data = Path(root)
+            synthetic_rows(0, 20).to_parquet(data / "train.parquet")
+            kwargs = dict(optimizer="l2sgd", eta=0.005, max_iterations=3)
+            a = develop(data, data / "a", ["full"], **kwargs)["trials"]["full"]
+            b = develop(data, data / "b", ["full"], **kwargs)["trials"]["full"]
+            self.assertNotIn("c1", a["training"]["parameters"])
+            self.assertEqual(a["training"]["parameters"]["calibration.eta"], 0.005)
+            self.assertEqual(a["validation"], b["validation"])
+
     def test_features_disable_lexical_identity_and_context(self):
         full = document_features(["Alpha", "42"], "full")[0]
         no_context = document_features(["Alpha", "42"], "no_context")[0]
@@ -140,7 +163,7 @@ class ExperimentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Held-out leakage"):
                 evaluate_held_out(data, run)
             synthetic_rows(50, 3).to_parquet(data / "test.parquet")
-            test = evaluate_held_out(data, run)
+            test = evaluate_held_out(data, run, score_workers=2)
             self.assertEqual(test["scores"]["micro"]["support"], 12)
             self.assertGreater(test["scores"]["micro"]["f1"], 0.9)
             self.assertEqual(test["feature_set"], selected)
