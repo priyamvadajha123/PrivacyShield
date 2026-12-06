@@ -18,7 +18,7 @@ def document_features(tokens, feature_set="full"):
             "upper": token.isupper(),
             "title": token.istitle(),
             "digit": token.isdigit(),
-            "length": min(len(token), 30),
+            "length": min(len(token), 30) / 30.0,
             "shape": "".join("X" if c.isupper() else "x" if c.islower()
                              else "d" if c.isdigit() else "p" for c in token[:12]),
             "BOS": i == 0,

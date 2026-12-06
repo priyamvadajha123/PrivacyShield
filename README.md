@@ -14,3 +14,11 @@ BIO alignment. The experiment separates development from held-out evaluation.
 See [the experiment notebook](code/03_CRF_Baseline.ipynb) and
 [the CRF protocol](docs/crf_baseline.md) for commands, model intuition,
 alignment diagnostics, and the shared scorer for other models.
+
+The [optimization results](docs/crf_optimization_results.json) contain measured
+Nemotron validation trials, held-out per-label metrics, and fit and inference timings.
+See the protocol for matched optimizer comparisons, the held-out test gate,
+and how to reproduce the feature ablations.
+
+The unrestricted 80,000-document fit achieved 0.8313 validation micro F1
+and 0.8215 held-out micro F1. Held-out macro F1 was 0.7708.

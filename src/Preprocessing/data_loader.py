@@ -25,12 +25,13 @@ def parse_spans(value):
     return parsed
 
 
-def load_partition(data_dir, partition):
-    """Load one source partition so development can leave test data unopened."""
+def load_partition(data_dir, partition, *, columns=None):
+    """Load one partition, optionally projecting columns to reduce memory use."""
     if partition not in {"train", "test"}:
         raise ValueError("Expected train or test partition")
-    df = pd.read_parquet(Path(data_dir) / f"{partition}.parquet")
-    df["parsed_spans"] = df["spans"].apply(parse_spans)
+    df = pd.read_parquet(Path(data_dir) / f"{partition}.parquet", columns=None if columns is None else list(columns))
+    if "spans" in df:
+        df["parsed_spans"] = df["spans"].apply(parse_spans)
     return df
 
 

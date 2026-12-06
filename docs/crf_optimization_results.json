@@ -1,0 +1,2576 @@
+{
+  "corpus": "Uploaded Nemotron PII Parquet pair",
+  "sha256": {
+    "train": "54bbc5e3b0509242485106b79cbbfd5c12c843f80f9fccd253ce28ffb3d5163c",
+    "test": "f5b78ee0ffe61f8b0ec7404e8572b68ec19efef25448ca8928c7c543dc86ee93"
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "python": "3.12.16",
+    "python-crfsuite": "0.9.12",
+    "scikit-learn": "1.8.0"
+  },
+  "validation_documents": 20000,
+  "validation_alignment": {
+    "outcomes": {
+      "exact": 164736,
+      "overlapping_annotation": 9,
+      "partial_boundary": 287,
+      "token_conflict": 2
+    },
+    "round_trip_micro": {
+      "f1": 0.9982275788727402,
+      "fn": 298,
+      "fp": 287,
+      "precision": 0.9982608484877865,
+      "recall": 0.9981943114752112,
+      "support": 165034,
+      "tp": 164736
+    },
+    "documents_with_failures": 177,
+    "top_missed_labels": [
+      {
+        "label": "occupation",
+        "misses": 173
+      },
+      {
+        "label": "country",
+        "misses": 23
+      },
+      {
+        "label": "sexuality",
+        "misses": 19
+      },
+      {
+        "label": "employment_status",
+        "misses": 17
+      },
+      {
+        "label": "date",
+        "misses": 16
+      },
+      {
+        "label": "first_name",
+        "misses": 7
+      },
+      {
+        "label": "political_view",
+        "misses": 7
+      },
+      {
+        "label": "education_level",
+        "misses": 6
+      }
+    ]
+  },
+  "completed_trials": [
+    {
+      "run": "1000-c2-10",
+      "score_workers": 2,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 10.0,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 2000,
+      "iterations": 5,
+      "training_seconds": 49.39,
+      "validation_seconds": 62.84,
+      "validation": {
+        "micro": {
+          "f1": 0.5957953986220472,
+          "fn": 87552,
+          "fp": 17580,
+          "precision": 0.8150680608445015,
+          "recall": 0.4694911351600276,
+          "support": 165034,
+          "tp": 77482
+        },
+        "macro": {
+          "f1": 0.3864962681314594,
+          "precision": 0.5910004592476857,
+          "recall": 0.33915814360917657
+        }
+      },
+      "predicted_entity_count": 95062,
+      "observed_bio_tags": 103,
+      "outside_token_fraction": 0.8584845435561183,
+      "generated_features": 98171,
+      "loss_history": [
+        150348.065219,
+        88713.912246,
+        75930.822853,
+        69180.832568,
+        65690.042846
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.6293858008528466,
+        "fn": 8283,
+        "fp": 1625,
+        "precision": 0.8381151623829448,
+        "recall": 0.5038931480594154,
+        "support": 16696,
+        "tp": 8413
+      },
+      "training_score_seconds": 7.05
+    },
+    {
+      "run": "1000-eta001",
+      "score_workers": 1,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.001,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 2000,
+      "iterations": 5,
+      "training_seconds": 66.58,
+      "validation_seconds": 127.05,
+      "validation": {
+        "micro": {
+          "f1": 0.43563310893382556,
+          "fn": 113880,
+          "fp": 18661,
+          "precision": 0.7327078708014038,
+          "recall": 0.3099603718021741,
+          "support": 165034,
+          "tp": 51154
+        },
+        "macro": {
+          "precision": 0.2291852203775531,
+          "recall": 0.16777039224005175,
+          "f1": 0.17938404791461438
+        }
+      },
+      "predicted_entity_count": 69815,
+      "observed_bio_tags": 103,
+      "outside_token_fraction": 0.8584845435561183,
+      "generated_features": 98171,
+      "loss_history": [
+        235198.309283,
+        144358.846148,
+        116775.365277,
+        101088.191589,
+        90098.353509
+      ],
+      "calibrated_eta": "0.001000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.45198495612202255,
+        "fn": 11288,
+        "fp": 1826,
+        "precision": 0.7475808681227537,
+        "recall": 0.3239099185433637,
+        "support": 16696,
+        "tp": 5408
+      }
+    },
+    {
+      "run": "1000-eta005",
+      "score_workers": 1,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 2000,
+      "iterations": 5,
+      "training_seconds": 62.89,
+      "validation_seconds": 148.72,
+      "validation": {
+        "micro": {
+          "f1": 0.6514308755179701,
+          "fn": 74561,
+          "fp": 22260,
+          "precision": 0.8025422901900952,
+          "recall": 0.5482082479973823,
+          "support": 165034,
+          "tp": 90473
+        },
+        "macro": {
+          "precision": 0.6837046537471456,
+          "recall": 0.43659058765456915,
+          "f1": 0.48610628677097384
+        }
+      },
+      "predicted_entity_count": 112733,
+      "observed_bio_tags": 103,
+      "outside_token_fraction": 0.8584845435561183,
+      "generated_features": 98171,
+      "loss_history": [
+        141808.369181,
+        72525.757654,
+        54398.726428,
+        44491.587828,
+        38358.758319
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.6954508786082565,
+        "fn": 6782,
+        "fp": 1901,
+        "precision": 0.8391028353787559,
+        "recall": 0.5937949209391471,
+        "support": 16696,
+        "tp": 9914
+      }
+    },
+    {
+      "run": "1000-no_context",
+      "score_workers": 2,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "no_context",
+      "fit_documents": 2000,
+      "iterations": 5,
+      "training_seconds": 52.87,
+      "validation_seconds": 60.06,
+      "validation": {
+        "micro": {
+          "f1": 0.5381480338390193,
+          "fn": 97032,
+          "fp": 19690,
+          "precision": 0.7754641244355244,
+          "recall": 0.41204842638486616,
+          "support": 165034,
+          "tp": 68002
+        },
+        "macro": {
+          "f1": 0.35080559795075744,
+          "precision": 0.5610982605036544,
+          "recall": 0.31088061755314217
+        }
+      },
+      "predicted_entity_count": 87692,
+      "observed_bio_tags": 103,
+      "outside_token_fraction": 0.8584845435561183,
+      "generated_features": 53013,
+      "loss_history": [
+        161828.428676,
+        88225.03249,
+        69111.269677,
+        57320.170767,
+        51233.90924
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.5774875144064541,
+        "fn": 9180,
+        "fp": 1818,
+        "precision": 0.8052281979858582,
+        "recall": 0.4501677048394825,
+        "support": 16696,
+        "tp": 7516
+      },
+      "training_score_seconds": 8.52
+    },
+    {
+      "run": "1000-no_lexical",
+      "score_workers": 2,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "no_lexical",
+      "fit_documents": 2000,
+      "iterations": 5,
+      "training_seconds": 60.07,
+      "validation_seconds": 69.91,
+      "validation": {
+        "micro": {
+          "f1": 0.23533655905735507,
+          "fn": 138940,
+          "fp": 30631,
+          "precision": 0.46000881445570735,
+          "recall": 0.1581128737108717,
+          "support": 165034,
+          "tp": 26094
+        },
+        "macro": {
+          "f1": 0.12948825065288705,
+          "precision": 0.20521905330526663,
+          "recall": 0.12469795731409189
+        }
+      },
+      "predicted_entity_count": 56725,
+      "observed_bio_tags": 103,
+      "outside_token_fraction": 0.8584845435561183,
+      "generated_features": 13538,
+      "loss_history": [
+        207487.920916,
+        142042.500387,
+        128502.899164,
+        120070.759436,
+        107631.233935
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.24047259482988362,
+        "fn": 13989,
+        "fp": 3111,
+        "precision": 0.4652801650051564,
+        "recall": 0.16213464302827024,
+        "support": 16696,
+        "tp": 2707
+      },
+      "training_score_seconds": 7.55
+    },
+    {
+      "run": "1000-shape_only",
+      "score_workers": 2,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "shape_only",
+      "fit_documents": 2000,
+      "iterations": 5,
+      "training_seconds": 41.41,
+      "validation_seconds": 53.74,
+      "validation": {
+        "micro": {
+          "f1": 0.21449842827993162,
+          "fn": 141697,
+          "fp": 29225,
+          "precision": 0.44398995472014,
+          "recall": 0.14140722517784216,
+          "support": 165034,
+          "tp": 23337
+        },
+        "macro": {
+          "f1": 0.10735290770792226,
+          "precision": 0.1944394438443784,
+          "recall": 0.10024716895787136
+        }
+      },
+      "predicted_entity_count": 52562,
+      "observed_bio_tags": 103,
+      "outside_token_fraction": 0.8584845435561183,
+      "generated_features": 13126,
+      "loss_history": [
+        224201.204018,
+        150289.231363,
+        134953.78029,
+        123828.499008,
+        110193.569176
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.22398549081840852,
+        "fn": 14226,
+        "fp": 2889,
+        "precision": 0.4609068856129875,
+        "recall": 0.14793962625778628,
+        "support": 16696,
+        "tp": 2470
+      },
+      "training_score_seconds": 6.7
+    },
+    {
+      "run": "250-auto",
+      "score_workers": 1,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 250,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 10,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 500,
+      "iterations": 10,
+      "training_seconds": 42.58,
+      "validation_seconds": 108.96,
+      "validation": {
+        "micro": {
+          "f1": 0.6605954088952655,
+          "fn": 72947,
+          "fp": 21679,
+          "precision": 0.8094421883515286,
+          "recall": 0.5579880509470776,
+          "support": 165034,
+          "tp": 92087
+        },
+        "macro": {
+          "precision": 0.7136595119374433,
+          "recall": 0.47763746614598807,
+          "f1": 0.5276361144037353
+        }
+      },
+      "predicted_entity_count": 113766,
+      "observed_bio_tags": 102,
+      "outside_token_fraction": 0.8555590392085141,
+      "generated_features": 50476,
+      "loss_history": [
+        48351.643819,
+        26561.40719,
+        22195.339421,
+        16262.948142,
+        16884.887808,
+        12081.429167,
+        9508.68492,
+        8946.556686,
+        8824.831747,
+        7178.065611
+      ],
+      "calibrated_eta": "0.012500",
+      "calibration_overflow": true,
+      "train_micro": {
+        "f1": 0.7944664031620553,
+        "fn": 1201,
+        "fp": 359,
+        "precision": 0.8935981031416717,
+        "recall": 0.7151328273244781,
+        "support": 4216,
+        "tp": 3015
+      }
+    },
+    {
+      "run": "250-eta",
+      "score_workers": 1,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 250,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 10,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 500,
+      "iterations": 10,
+      "training_seconds": 21.87,
+      "validation_seconds": 145.78,
+      "validation": {
+        "micro": {
+          "f1": 0.5486625465867812,
+          "fn": 95254,
+          "fp": 19550,
+          "precision": 0.7811485503190417,
+          "recall": 0.4228219639589418,
+          "support": 165034,
+          "tp": 69780
+        },
+        "macro": {
+          "precision": 0.5048559562581272,
+          "recall": 0.2865076149221679,
+          "f1": 0.32318864490309845
+        }
+      },
+      "predicted_entity_count": 89330,
+      "observed_bio_tags": 102,
+      "outside_token_fraction": 0.8555590392085141,
+      "generated_features": 50476,
+      "loss_history": [
+        57725.379994,
+        34773.291242,
+        27314.063889,
+        23188.164876,
+        20441.229118,
+        18414.315692,
+        16615.595404,
+        15437.660941,
+        13787.366195,
+        12863.123594
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.6359487707934639,
+        "fn": 2056,
+        "fp": 417,
+        "precision": 0.8381839348079162,
+        "recall": 0.5123339658444023,
+        "support": 4216,
+        "tp": 2160
+      }
+    },
+    {
+      "run": "250-lbfgs",
+      "score_workers": 1,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 250,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c1": 0.0,
+        "c2": 0.1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 10,
+        "optimizer": "lbfgs"
+      },
+      "feature_set": "full",
+      "fit_documents": 500,
+      "iterations": 10,
+      "training_seconds": 22.58,
+      "validation_seconds": 137.36,
+      "validation": {
+        "micro": {
+          "f1": 0.08739390128890286,
+          "fn": 155582,
+          "fp": 41822,
+          "precision": 0.18434294184186917,
+          "recall": 0.05727304676612092,
+          "support": 165034,
+          "tp": 9452
+        },
+        "macro": {
+          "precision": 0.005061173132115568,
+          "recall": 0.011305297284579881,
+          "f1": 0.006955025315149007
+        }
+      },
+      "predicted_entity_count": 51274,
+      "observed_bio_tags": 102,
+      "outside_token_fraction": 0.8555590392085141,
+      "generated_features": 50476,
+      "loss_history": [
+        135078.481604,
+        114006.742949,
+        105565.359102,
+        98091.324228,
+        92677.531563,
+        84356.09214,
+        74745.803542,
+        72315.156538,
+        64763.302431,
+        60075.464773
+      ],
+      "calibrated_eta": null,
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.08709853021230267,
+        "fn": 3976,
+        "fp": 1055,
+        "precision": 0.18532818532818532,
+        "recall": 0.056925996204933584,
+        "support": 4216,
+        "tp": 240
+      }
+    },
+    {
+      "run": "5000-auto",
+      "score_workers": 3,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 5000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 10000,
+      "iterations": 5,
+      "training_seconds": 303.65,
+      "validation_seconds": 48.31,
+      "validation": {
+        "micro": {
+          "f1": 0.6484751865646001,
+          "fn": 70664,
+          "fp": 31648,
+          "precision": 0.7488612737862845,
+          "recall": 0.5718215640413491,
+          "support": 165034,
+          "tp": 94370
+        },
+        "macro": {
+          "f1": 0.5929634133714479,
+          "precision": 0.7578820222662894,
+          "recall": 0.5473167959945354
+        }
+      },
+      "predicted_entity_count": 126018,
+      "observed_bio_tags": 107,
+      "outside_token_fraction": 0.8553808721437813,
+      "generated_features": 232867,
+      "loss_history": [
+        424423.069981,
+        184674.051454,
+        277365.402823,
+        199707.967514,
+        211972.458319
+      ],
+      "calibrated_eta": "0.012500",
+      "calibration_overflow": true,
+      "train_micro": {
+        "f1": 0.6646807105411616,
+        "fn": 33800,
+        "fp": 14940,
+        "precision": 0.7637832624472307,
+        "recall": 0.5883420414824558,
+        "support": 82107,
+        "tp": 48307
+      },
+      "training_score_seconds": 22.88
+    },
+    {
+      "run": "5000-eta005",
+      "score_workers": 3,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 5000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 5,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 10000,
+      "iterations": 5,
+      "training_seconds": 218.16,
+      "validation_seconds": 45.22,
+      "validation": {
+        "micro": {
+          "f1": 0.7826322099721115,
+          "fn": 44925,
+          "fp": 21793,
+          "precision": 0.8464221786866992,
+          "recall": 0.7277833658518851,
+          "support": 165034,
+          "tp": 120109
+        },
+        "macro": {
+          "f1": 0.7118311838408341,
+          "precision": 0.8345223703273651,
+          "recall": 0.6718435467980057
+        }
+      },
+      "predicted_entity_count": 141902,
+      "observed_bio_tags": 107,
+      "outside_token_fraction": 0.8553808721437813,
+      "generated_features": 232867,
+      "loss_history": [
+        409645.87498,
+        178764.071946,
+        197158.981885,
+        156078.222237,
+        116880.487241
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.8021024898592688,
+        "fn": 20609,
+        "fp": 9737,
+        "precision": 0.8633115743665333,
+        "recall": 0.7489982583701755,
+        "support": 82107,
+        "tp": 61498
+      },
+      "training_score_seconds": 22.07
+    },
+    {
+      "run": "80000-full",
+      "score_workers": 7,
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": null,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "configuration": {
+        "c2": 0.1,
+        "calibration.eta": 0.005,
+        "calibration.max_trials": 1,
+        "feature.minfreq": 0.0,
+        "feature.possible_transitions": true,
+        "max_iterations": 1,
+        "optimizer": "l2sgd"
+      },
+      "feature_set": "full",
+      "fit_documents": 80000,
+      "iterations": 1,
+      "training_seconds": 549.93,
+      "validation_seconds": 23.73,
+      "validation": {
+        "micro": {
+          "f1": 0.831342099189701,
+          "fn": 33556,
+          "fp": 19791,
+          "precision": 0.8691668484620114,
+          "recall": 0.7966722008798187,
+          "support": 165034,
+          "tp": 131478
+        },
+        "macro": {
+          "f1": 0.7790212892091823,
+          "precision": 0.8540849423043116,
+          "recall": 0.7453543059324448
+        }
+      },
+      "predicted_entity_count": 151269,
+      "observed_bio_tags": 108,
+      "outside_token_fraction": 0.8547919535309805,
+      "generated_features": 819539,
+      "loss_history": [
+        1289757.03985
+      ],
+      "calibrated_eta": "0.005000",
+      "calibration_overflow": false,
+      "train_micro": {
+        "f1": 0.8369904497160631,
+        "fn": 129891,
+        "fp": 76758,
+        "precision": 0.8736054827273341,
+        "recall": 0.8033212097719337,
+        "support": 660422,
+        "tp": 530531
+      },
+      "training_score_seconds": 79.77,
+      "held_out": {
+        "alignment": {
+          "annotation_integrity": {
+            "casefold_matches": 6195,
+            "exact_matches": 837398,
+            "invalid_positions": 0,
+            "overlapping_pairs": 34,
+            "string_cast_matches": 6747,
+            "text_mismatches": 0,
+            "total_spans": 850340
+          },
+          "documents": 100000,
+          "documents_with_alignment_failures": 942,
+          "gold_bio_round_trip": {
+            "macro_f1": 0.9985338556896585,
+            "micro": {
+              "f1": 0.9982459224901197,
+              "fn": 1527,
+              "fp": 1456,
+              "precision": 0.9982876007475281,
+              "recall": 0.9982042477126797,
+              "support": 850340,
+              "tp": 848813
+            },
+            "per_class": {
+              "account_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 16693,
+                "tp": 16693
+              },
+              "age": {
+                "f1": 0.9955350913910981,
+                "fn": 32,
+                "fp": 32,
+                "precision": 0.9955350913910981,
+                "recall": 0.9955350913910981,
+                "support": 7167,
+                "tp": 7135
+              },
+              "api_key": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4667,
+                "tp": 4667
+              },
+              "bank_routing_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 8354,
+                "tp": 8354
+              },
+              "biometric_identifier": {
+                "f1": 0.9999121188153617,
+                "fn": 1,
+                "fp": 1,
+                "precision": 0.9999121188153617,
+                "recall": 0.9999121188153617,
+                "support": 11379,
+                "tp": 11378
+              },
+              "blood_type": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 5539,
+                "tp": 5539
+              },
+              "certificate_license_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 3002,
+                "tp": 3002
+              },
+              "city": {
+                "f1": 0.9989099035264621,
+                "fn": 20,
+                "fp": 20,
+                "precision": 0.9989099035264621,
+                "recall": 0.9989099035264621,
+                "support": 18347,
+                "tp": 18327
+              },
+              "company_name": {
+                "f1": 0.9999817641373525,
+                "fn": 1,
+                "fp": 1,
+                "precision": 0.9999817641373525,
+                "recall": 0.9999817641373525,
+                "support": 54837,
+                "tp": 54836
+              },
+              "coordinate": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 7659,
+                "tp": 7659
+              },
+              "country": {
+                "f1": 0.9938009926932663,
+                "fn": 149,
+                "fp": 142,
+                "precision": 0.9939492074313959,
+                "recall": 0.9936528221512247,
+                "support": 23475,
+                "tp": 23326
+              },
+              "county": {
+                "f1": 0.9998227683582442,
+                "fn": 3,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 0.999645599527466,
+                "support": 8465,
+                "tp": 8462
+              },
+              "credit_debit_card": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 12867,
+                "tp": 12867
+              },
+              "customer_id": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 20502,
+                "tp": 20502
+              },
+              "cvv": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4843,
+                "tp": 4843
+              },
+              "date": {
+                "f1": 0.9984023828865422,
+                "fn": 125,
+                "fp": 111,
+                "precision": 0.9984970143392956,
+                "recall": 0.9983077693692718,
+                "support": 73867,
+                "tp": 73742
+              },
+              "date_of_birth": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 18079,
+                "tp": 18079
+              },
+              "date_time": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 13221,
+                "tp": 13221
+              },
+              "device_identifier": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 2507,
+                "tp": 2507
+              },
+              "education_level": {
+                "f1": 0.996534257531325,
+                "fn": 33,
+                "fp": 32,
+                "precision": 0.9965873946891329,
+                "recall": 0.9964811260396673,
+                "support": 9378,
+                "tp": 9345
+              },
+              "email": {
+                "f1": 0.9999721859093816,
+                "fn": 2,
+                "fp": 1,
+                "precision": 0.9999814571010032,
+                "recall": 0.9999629148896718,
+                "support": 53930,
+                "tp": 53928
+              },
+              "employee_id": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 8878,
+                "tp": 8878
+              },
+              "employment_status": {
+                "f1": 0.9930114358322745,
+                "fn": 77,
+                "fp": 77,
+                "precision": 0.9930114358322745,
+                "recall": 0.9930114358322745,
+                "support": 11018,
+                "tp": 10941
+              },
+              "fax_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 6423,
+                "tp": 6423
+              },
+              "first_name": {
+                "f1": 0.9997382292397939,
+                "fn": 22,
+                "fp": 22,
+                "precision": 0.9997382292397939,
+                "recall": 0.9997382292397939,
+                "support": 84043,
+                "tp": 84021
+              },
+              "gender": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 7645,
+                "tp": 7645
+              },
+              "health_plan_beneficiary_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 10558,
+                "tp": 10558
+              },
+              "http_cookie": {
+                "f1": 0.9989779231398201,
+                "fn": 5,
+                "fp": 5,
+                "precision": 0.9989779231398201,
+                "recall": 0.9989779231398201,
+                "support": 4892,
+                "tp": 4887
+              },
+              "ipv4": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 6078,
+                "tp": 6078
+              },
+              "ipv6": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 3139,
+                "tp": 3139
+              },
+              "language": {
+                "f1": 0.9990752514160213,
+                "fn": 8,
+                "fp": 8,
+                "precision": 0.9990752514160213,
+                "recall": 0.9990752514160213,
+                "support": 8651,
+                "tp": 8643
+              },
+              "last_name": {
+                "f1": 0.9994965429281063,
+                "fn": 38,
+                "fp": 22,
+                "precision": 0.9996307485733468,
+                "recall": 0.9993623733136452,
+                "support": 59596,
+                "tp": 59558
+              },
+              "license_plate": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4078,
+                "tp": 4078
+              },
+              "mac_address": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4250,
+                "tp": 4250
+              },
+              "medical_record_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 11098,
+                "tp": 11098
+              },
+              "national_id": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 2847,
+                "tp": 2847
+              },
+              "occupation": {
+                "f1": 0.9779856310153179,
+                "fn": 815,
+                "fp": 809,
+                "precision": 0.9780651808470257,
+                "recall": 0.97790609412275,
+                "support": 36888,
+                "tp": 36073
+              },
+              "password": {
+                "f1": 0.9998568360773085,
+                "fn": 1,
+                "fp": 1,
+                "precision": 0.9998568360773085,
+                "recall": 0.9998568360773085,
+                "support": 6985,
+                "tp": 6984
+              },
+              "phone_number": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 23930,
+                "tp": 23930
+              },
+              "pin": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 6456,
+                "tp": 6456
+              },
+              "political_view": {
+                "f1": 0.9903155263980006,
+                "fn": 62,
+                "fp": 62,
+                "precision": 0.9903155263980006,
+                "recall": 0.9903155263980006,
+                "support": 6402,
+                "tp": 6340
+              },
+              "postcode": {
+                "f1": 0.9996814779423475,
+                "fn": 2,
+                "fp": 2,
+                "precision": 0.9996814779423475,
+                "recall": 0.9996814779423475,
+                "support": 6279,
+                "tp": 6277
+              },
+              "race_ethnicity": {
+                "f1": 0.9979455017301038,
+                "fn": 19,
+                "fp": 19,
+                "precision": 0.9979455017301038,
+                "recall": 0.9979455017301038,
+                "support": 9248,
+                "tp": 9229
+              },
+              "religious_belief": {
+                "f1": 0.9972830429918491,
+                "fn": 17,
+                "fp": 17,
+                "precision": 0.9972830429918491,
+                "recall": 0.9972830429918491,
+                "support": 6257,
+                "tp": 6240
+              },
+              "sexuality": {
+                "f1": 0.9846014492753623,
+                "fn": 51,
+                "fp": 51,
+                "precision": 0.9846014492753623,
+                "recall": 0.9846014492753623,
+                "support": 3312,
+                "tp": 3261
+              },
+              "ssn": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 6062,
+                "tp": 6062
+              },
+              "state": {
+                "f1": 0.9993994977617644,
+                "fn": 11,
+                "fp": 11,
+                "precision": 0.9993994977617644,
+                "recall": 0.9993994977617644,
+                "support": 18318,
+                "tp": 18307
+              },
+              "street_address": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 16879,
+                "tp": 16879
+              },
+              "swift_bic": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 5559,
+                "tp": 5559
+              },
+              "tax_id": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 1302,
+                "tp": 1302
+              },
+              "time": {
+                "f1": 0.9991222519341076,
+                "fn": 33,
+                "fp": 10,
+                "precision": 0.9995915533227138,
+                "recall": 0.9986533910062841,
+                "support": 24506,
+                "tp": 24473
+              },
+              "unique_id": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 1777,
+                "tp": 1777
+              },
+              "url": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 37847,
+                "tp": 37847
+              },
+              "user_name": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 15800,
+                "tp": 15800
+              },
+              "vehicle_identifier": {
+                "f1": 1.0,
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 4561,
+                "tp": 4561
+              }
+            }
+          },
+          "outcomes": {
+            "exact": 848813,
+            "overlapping_annotation": 24,
+            "partial_boundary": 1456,
+            "token_conflict": 47
+          },
+          "outcomes_by_class": {
+            "account_number": {
+              "exact": 16693
+            },
+            "age": {
+              "exact": 7135,
+              "partial_boundary": 32
+            },
+            "api_key": {
+              "exact": 4667
+            },
+            "bank_routing_number": {
+              "exact": 8354
+            },
+            "biometric_identifier": {
+              "exact": 11378,
+              "partial_boundary": 1
+            },
+            "blood_type": {
+              "exact": 5539
+            },
+            "certificate_license_number": {
+              "exact": 3002
+            },
+            "city": {
+              "exact": 18327,
+              "partial_boundary": 20
+            },
+            "company_name": {
+              "exact": 54836,
+              "partial_boundary": 1
+            },
+            "coordinate": {
+              "exact": 7659
+            },
+            "country": {
+              "exact": 23326,
+              "overlapping_annotation": 4,
+              "partial_boundary": 142,
+              "token_conflict": 3
+            },
+            "county": {
+              "exact": 8462,
+              "overlapping_annotation": 3
+            },
+            "credit_debit_card": {
+              "exact": 12867
+            },
+            "customer_id": {
+              "exact": 20502
+            },
+            "cvv": {
+              "exact": 4843
+            },
+            "date": {
+              "exact": 73742,
+              "overlapping_annotation": 10,
+              "partial_boundary": 111,
+              "token_conflict": 4
+            },
+            "date_of_birth": {
+              "exact": 18079
+            },
+            "date_time": {
+              "exact": 13221
+            },
+            "device_identifier": {
+              "exact": 2507
+            },
+            "education_level": {
+              "exact": 9345,
+              "overlapping_annotation": 1,
+              "partial_boundary": 32
+            },
+            "email": {
+              "exact": 53928,
+              "overlapping_annotation": 1,
+              "partial_boundary": 1
+            },
+            "employee_id": {
+              "exact": 8878
+            },
+            "employment_status": {
+              "exact": 10941,
+              "partial_boundary": 77
+            },
+            "fax_number": {
+              "exact": 6423
+            },
+            "first_name": {
+              "exact": 84021,
+              "partial_boundary": 22
+            },
+            "gender": {
+              "exact": 7645
+            },
+            "health_plan_beneficiary_number": {
+              "exact": 10558
+            },
+            "http_cookie": {
+              "exact": 4887,
+              "partial_boundary": 5
+            },
+            "ipv4": {
+              "exact": 6078
+            },
+            "ipv6": {
+              "exact": 3139
+            },
+            "language": {
+              "exact": 8643,
+              "partial_boundary": 8
+            },
+            "last_name": {
+              "exact": 59558,
+              "partial_boundary": 22,
+              "token_conflict": 16
+            },
+            "license_plate": {
+              "exact": 4078
+            },
+            "mac_address": {
+              "exact": 4250
+            },
+            "medical_record_number": {
+              "exact": 11098
+            },
+            "national_id": {
+              "exact": 2847
+            },
+            "occupation": {
+              "exact": 36073,
+              "overlapping_annotation": 5,
+              "partial_boundary": 809,
+              "token_conflict": 1
+            },
+            "password": {
+              "exact": 6984,
+              "partial_boundary": 1
+            },
+            "phone_number": {
+              "exact": 23930
+            },
+            "pin": {
+              "exact": 6456
+            },
+            "political_view": {
+              "exact": 6340,
+              "partial_boundary": 62
+            },
+            "postcode": {
+              "exact": 6277,
+              "partial_boundary": 2
+            },
+            "race_ethnicity": {
+              "exact": 9229,
+              "partial_boundary": 19
+            },
+            "religious_belief": {
+              "exact": 6240,
+              "partial_boundary": 17
+            },
+            "sexuality": {
+              "exact": 3261,
+              "partial_boundary": 51
+            },
+            "ssn": {
+              "exact": 6062
+            },
+            "state": {
+              "exact": 18307,
+              "partial_boundary": 11
+            },
+            "street_address": {
+              "exact": 16879
+            },
+            "swift_bic": {
+              "exact": 5559
+            },
+            "tax_id": {
+              "exact": 1302
+            },
+            "time": {
+              "exact": 24473,
+              "partial_boundary": 10,
+              "token_conflict": 23
+            },
+            "unique_id": {
+              "exact": 1777
+            },
+            "url": {
+              "exact": 37847
+            },
+            "user_name": {
+              "exact": 15800
+            },
+            "vehicle_identifier": {
+              "exact": 4561
+            }
+          }
+        },
+        "feature_set": "full",
+        "model_sha256": "96dc513a1e246ef8a7a6b3f4ba5b60a84405ad7da1955665e53d3f1ac2d3f01f",
+        "score_seconds": 96.0190104950002,
+        "score_workers": 7,
+        "scores": {
+          "macro": {
+            "f1": 0.770756357208517,
+            "precision": 0.8448748302196002,
+            "recall": 0.738894063589937
+          },
+          "macro_f1": 0.770756357208517,
+          "micro": {
+            "f1": 0.821543208185687,
+            "fn": 190511,
+            "fp": 96147,
+            "precision": 0.8728173910282866,
+            "recall": 0.7759590281534445,
+            "support": 850340,
+            "tp": 659829
+          },
+          "per_class": {
+            "account_number": {
+              "f1": 0.7744292237442922,
+              "fn": 4821,
+              "fp": 2095,
+              "precision": 0.850003579866829,
+              "recall": 0.7111963098304679,
+              "support": 16693,
+              "tp": 11872
+            },
+            "age": {
+              "f1": 0.47054100170631336,
+              "fn": 4823,
+              "fp": 452,
+              "precision": 0.8383404864091559,
+              "recall": 0.32705455560206503,
+              "support": 7167,
+              "tp": 2344
+            },
+            "api_key": {
+              "f1": 0.776456009913259,
+              "fn": 1534,
+              "fp": 270,
+              "precision": 0.9206582427270056,
+              "recall": 0.6713091922005571,
+              "support": 4667,
+              "tp": 3133
+            },
+            "bank_routing_number": {
+              "f1": 0.8867313915857605,
+              "fn": 134,
+              "fp": 1966,
+              "precision": 0.806989986255645,
+              "recall": 0.9839597797462294,
+              "support": 8354,
+              "tp": 8220
+            },
+            "biometric_identifier": {
+              "f1": 0.9957251773831034,
+              "fn": 82,
+              "fp": 15,
+              "precision": 0.9986739745403111,
+              "recall": 0.9927937428596537,
+              "support": 11379,
+              "tp": 11297
+            },
+            "blood_type": {
+              "f1": 0.9462423107782829,
+              "fn": 232,
+              "fp": 371,
+              "precision": 0.9346600915815428,
+              "recall": 0.9581151832460733,
+              "support": 5539,
+              "tp": 5307
+            },
+            "certificate_license_number": {
+              "f1": 0.6781214203894617,
+              "fn": 634,
+              "fp": 1614,
+              "precision": 0.5946760421898544,
+              "recall": 0.7888074616922052,
+              "support": 3002,
+              "tp": 2368
+            },
+            "city": {
+              "f1": 0.5458060178181207,
+              "fn": 8606,
+              "fp": 7606,
+              "precision": 0.5615380181011126,
+              "recall": 0.5309314874366381,
+              "support": 18347,
+              "tp": 9741
+            },
+            "company_name": {
+              "f1": 0.7872385298234178,
+              "fn": 13777,
+              "fp": 8417,
+              "precision": 0.8298805505588456,
+              "recall": 0.748764520305633,
+              "support": 54837,
+              "tp": 41060
+            },
+            "coordinate": {
+              "f1": 0.963736620175154,
+              "fn": 231,
+              "fp": 328,
+              "precision": 0.9577101598762249,
+              "recall": 0.9698394046220133,
+              "support": 7659,
+              "tp": 7428
+            },
+            "country": {
+              "f1": 0.856759461426492,
+              "fn": 4640,
+              "fp": 1658,
+              "precision": 0.9190943248914264,
+              "recall": 0.80234291799787,
+              "support": 23475,
+              "tp": 18835
+            },
+            "county": {
+              "f1": 0.8889567927641631,
+              "fn": 1192,
+              "fp": 625,
+              "precision": 0.9208660420359585,
+              "recall": 0.8591848789131719,
+              "support": 8465,
+              "tp": 7273
+            },
+            "credit_debit_card": {
+              "f1": 0.9820562187139007,
+              "fn": 115,
+              "fp": 351,
+              "precision": 0.9732122414714187,
+              "recall": 0.9910624077096448,
+              "support": 12867,
+              "tp": 12752
+            },
+            "customer_id": {
+              "f1": 0.8846182022417035,
+              "fn": 2389,
+              "fp": 2336,
+              "precision": 0.8857645850652843,
+              "recall": 0.8834747829480051,
+              "support": 20502,
+              "tp": 18113
+            },
+            "cvv": {
+              "f1": 0.7474474105055973,
+              "fn": 1805,
+              "fp": 248,
+              "precision": 0.9245283018867925,
+              "recall": 0.6272971298781747,
+              "support": 4843,
+              "tp": 3038
+            },
+            "date": {
+              "f1": 0.9275498018780872,
+              "fn": 5514,
+              "fp": 5164,
+              "precision": 0.9297577431070365,
+              "recall": 0.9253523224173176,
+              "support": 73867,
+              "tp": 68353
+            },
+            "date_of_birth": {
+              "f1": 0.9727970627503337,
+              "fn": 592,
+              "fp": 386,
+              "precision": 0.9784031779779556,
+              "recall": 0.9672548260412633,
+              "support": 18079,
+              "tp": 17487
+            },
+            "date_time": {
+              "f1": 0.9431068035257756,
+              "fn": 863,
+              "fp": 628,
+              "precision": 0.9516402279377791,
+              "recall": 0.9347250586188639,
+              "support": 13221,
+              "tp": 12358
+            },
+            "device_identifier": {
+              "f1": 0.5870373363504121,
+              "fn": 691,
+              "fp": 1864,
+              "precision": 0.4934782608695652,
+              "recall": 0.7243717590745912,
+              "support": 2507,
+              "tp": 1816
+            },
+            "education_level": {
+              "f1": 0.8857412653446648,
+              "fn": 1405,
+              "fp": 652,
+              "precision": 0.9244057971014493,
+              "recall": 0.8501812753252292,
+              "support": 9378,
+              "tp": 7973
+            },
+            "email": {
+              "f1": 0.9704738559079934,
+              "fn": 1275,
+              "fp": 1929,
+              "precision": 0.9646599736186429,
+              "recall": 0.9763582421657705,
+              "support": 53930,
+              "tp": 52655
+            },
+            "employee_id": {
+              "f1": 0.9318623528066766,
+              "fn": 727,
+              "fp": 465,
+              "precision": 0.9460306406685237,
+              "recall": 0.9181121874296012,
+              "support": 8878,
+              "tp": 8151
+            },
+            "employment_status": {
+              "f1": 0.7738472274410865,
+              "fn": 3810,
+              "fp": 403,
+              "precision": 0.9470503219025095,
+              "recall": 0.654202214557996,
+              "support": 11018,
+              "tp": 7208
+            },
+            "fax_number": {
+              "f1": 0.4400359066427289,
+              "fn": 3972,
+              "fp": 2266,
+              "precision": 0.5196099215603137,
+              "recall": 0.38159738439981317,
+              "support": 6423,
+              "tp": 2451
+            },
+            "first_name": {
+              "f1": 0.7945618188032457,
+              "fn": 21275,
+              "fp": 11183,
+              "precision": 0.8487782450541574,
+              "recall": 0.7468557762097974,
+              "support": 84043,
+              "tp": 62768
+            },
+            "gender": {
+              "f1": 0.9447389345348529,
+              "fn": 516,
+              "fp": 318,
+              "precision": 0.9572982409023768,
+              "recall": 0.9325049051667756,
+              "support": 7645,
+              "tp": 7129
+            },
+            "health_plan_beneficiary_number": {
+              "f1": 0.8744101080834221,
+              "fn": 1942,
+              "fp": 533,
+              "precision": 0.9417422669144169,
+              "recall": 0.8160636484182611,
+              "support": 10558,
+              "tp": 8616
+            },
+            "http_cookie": {
+              "f1": 0.8799442064361861,
+              "fn": 476,
+              "fp": 729,
+              "precision": 0.8583090379008746,
+              "recall": 0.902698282910875,
+              "support": 4892,
+              "tp": 4416
+            },
+            "ipv4": {
+              "f1": 0.9344612222310064,
+              "fn": 168,
+              "fp": 661,
+              "precision": 0.8994064830315021,
+              "recall": 0.9723593287265548,
+              "support": 6078,
+              "tp": 5910
+            },
+            "ipv6": {
+              "f1": 0.9801010739102969,
+              "fn": 36,
+              "fp": 90,
+              "precision": 0.9718133416849358,
+              "recall": 0.9885313794201975,
+              "support": 3139,
+              "tp": 3103
+            },
+            "language": {
+              "f1": 0.7799232905700304,
+              "fn": 2754,
+              "fp": 574,
+              "precision": 0.9112965538556638,
+              "recall": 0.6816552999653219,
+              "support": 8651,
+              "tp": 5897
+            },
+            "last_name": {
+              "f1": 0.8113759859772129,
+              "fn": 13307,
+              "fp": 8215,
+              "precision": 0.8492771172757962,
+              "recall": 0.7767132022283375,
+              "support": 59596,
+              "tp": 46289
+            },
+            "license_plate": {
+              "f1": 0.8309664446399396,
+              "fn": 772,
+              "fp": 573,
+              "precision": 0.8522815158546017,
+              "recall": 0.8106915154487494,
+              "support": 4078,
+              "tp": 3306
+            },
+            "mac_address": {
+              "f1": 0.9895478567234293,
+              "fn": 37,
+              "fp": 52,
+              "precision": 0.9878077373974209,
+              "recall": 0.9912941176470588,
+              "support": 4250,
+              "tp": 4213
+            },
+            "medical_record_number": {
+              "f1": 0.8551552079834956,
+              "fn": 2186,
+              "fp": 833,
+              "precision": 0.914520266803489,
+              "recall": 0.803027572535592,
+              "support": 11098,
+              "tp": 8912
+            },
+            "national_id": {
+              "f1": 0.34310532030401736,
+              "fn": 2215,
+              "fp": 205,
+              "precision": 0.7550776583034647,
+              "recall": 0.22198805760449597,
+              "support": 2847,
+              "tp": 632
+            },
+            "occupation": {
+              "f1": 0.47725980149338615,
+              "fn": 23881,
+              "fp": 4612,
+              "precision": 0.7382371303706227,
+              "recall": 0.3526078941661245,
+              "support": 36888,
+              "tp": 13007
+            },
+            "password": {
+              "f1": 0.8529791271347249,
+              "fn": 1366,
+              "fp": 571,
+              "precision": 0.9077544426494346,
+              "recall": 0.8044380816034359,
+              "support": 6985,
+              "tp": 5619
+            },
+            "phone_number": {
+              "f1": 0.8210513917788858,
+              "fn": 3017,
+              "fp": 6099,
+              "precision": 0.7742114615726344,
+              "recall": 0.8739239448391141,
+              "support": 23930,
+              "tp": 20913
+            },
+            "pin": {
+              "f1": 0.8628969790859798,
+              "fn": 886,
+              "fp": 884,
+              "precision": 0.8630306786488999,
+              "recall": 0.8627633209417596,
+              "support": 6456,
+              "tp": 5570
+            },
+            "political_view": {
+              "f1": 0.4054870960241804,
+              "fn": 4658,
+              "fp": 456,
+              "precision": 0.7927272727272727,
+              "recall": 0.2724148703530147,
+              "support": 6402,
+              "tp": 1744
+            },
+            "postcode": {
+              "f1": 0.8520913481214701,
+              "fn": 1074,
+              "fp": 733,
+              "precision": 0.8765577635567531,
+              "recall": 0.8289536550406116,
+              "support": 6279,
+              "tp": 5205
+            },
+            "race_ethnicity": {
+              "f1": 0.5825873520069305,
+              "fn": 5213,
+              "fp": 569,
+              "precision": 0.8764118158123371,
+              "recall": 0.43631055363321797,
+              "support": 9248,
+              "tp": 4035
+            },
+            "religious_belief": {
+              "f1": 0.5684121621621622,
+              "fn": 3565,
+              "fp": 523,
+              "precision": 0.8373250388802488,
+              "recall": 0.4302381332907144,
+              "support": 6257,
+              "tp": 2692
+            },
+            "sexuality": {
+              "f1": 0.5441771343410687,
+              "fn": 2034,
+              "fp": 107,
+              "precision": 0.9227436823104693,
+              "recall": 0.3858695652173913,
+              "support": 3312,
+              "tp": 1278
+            },
+            "ssn": {
+              "f1": 0.8927402558762273,
+              "fn": 61,
+              "fp": 1381,
+              "precision": 0.8129233270116499,
+              "recall": 0.989937314417684,
+              "support": 6062,
+              "tp": 6001
+            },
+            "state": {
+              "f1": 0.7049820396689052,
+              "fn": 7033,
+              "fp": 2412,
+              "precision": 0.823903044462291,
+              "recall": 0.6160607053171744,
+              "support": 18318,
+              "tp": 11285
+            },
+            "street_address": {
+              "f1": 0.8945349083109272,
+              "fn": 2074,
+              "fp": 1417,
+              "precision": 0.9126494883491555,
+              "recall": 0.8771254221221636,
+              "support": 16879,
+              "tp": 14805
+            },
+            "swift_bic": {
+              "f1": 0.8963007883565798,
+              "fn": 386,
+              "fp": 811,
+              "precision": 0.8644719251336899,
+              "recall": 0.9305630509084367,
+              "support": 5559,
+              "tp": 5173
+            },
+            "tax_id": {
+              "f1": 0.4084656084656085,
+              "fn": 916,
+              "fp": 202,
+              "precision": 0.6564625850340136,
+              "recall": 0.2964669738863287,
+              "support": 1302,
+              "tp": 386
+            },
+            "time": {
+              "f1": 0.7743169781386342,
+              "fn": 7912,
+              "fp": 1761,
+              "precision": 0.9040588395532553,
+              "recall": 0.6771402921733453,
+              "support": 24506,
+              "tp": 16594
+            },
+            "unique_id": {
+              "f1": 0.09287054409005628,
+              "fn": 1678,
+              "fp": 256,
+              "precision": 0.27887323943661974,
+              "recall": 0.05571187394485087,
+              "support": 1777,
+              "tp": 99
+            },
+            "url": {
+              "f1": 0.9126966512174424,
+              "fn": 2893,
+              "fp": 3794,
+              "precision": 0.9020852689171054,
+              "recall": 0.9235606520992417,
+              "support": 37847,
+              "tp": 34954
+            },
+            "user_name": {
+              "f1": 0.3301086607675026,
+              "fn": 12200,
+              "fp": 2411,
+              "precision": 0.5989020129762103,
+              "recall": 0.22784810126582278,
+              "support": 15800,
+              "tp": 3600
+            },
+            "vehicle_identifier": {
+              "f1": 0.8820319476138506,
+              "fn": 116,
+              "fp": 1073,
+              "precision": 0.8055454874954694,
+              "recall": 0.9745669809252357,
+              "support": 4561,
+              "tp": 4445
+            }
+          }
+        },
+        "test_source_sha256": "f5b78ee0ffe61f8b0ec7404e8572b68ec19efef25448ca8928c7c543dc86ee93"
+      }
+    }
+  ],
+  "best_development_per_class": {
+    "run": "80000-full",
+    "metrics": {
+      "account_number": {
+        "f1": 0.7392055267702936,
+        "fn": 547,
+        "fp": 510,
+        "precision": 0.7460159362549801,
+        "recall": 0.732518337408313,
+        "support": 2045,
+        "tp": 1498
+      },
+      "age": {
+        "f1": 0.4962531223980017,
+        "fn": 532,
+        "fp": 73,
+        "precision": 0.8032345013477089,
+        "recall": 0.35903614457831323,
+        "support": 830,
+        "tp": 298
+      },
+      "api_key": {
+        "f1": 0.8387096774193549,
+        "fn": 318,
+        "fp": 47,
+        "precision": 0.9528112449799196,
+        "recall": 0.7490134175217048,
+        "support": 1267,
+        "tp": 949
+      },
+      "bank_routing_number": {
+        "f1": 0.8846276765739853,
+        "fn": 22,
+        "fp": 339,
+        "precision": 0.8032501450957632,
+        "recall": 0.984352773826458,
+        "support": 1406,
+        "tp": 1384
+      },
+      "biometric_identifier": {
+        "f1": 0.9952734638757597,
+        "fn": 12,
+        "fp": 9,
+        "precision": 0.995945945945946,
+        "recall": 0.9946018893387314,
+        "support": 2223,
+        "tp": 2211
+      },
+      "blood_type": {
+        "f1": 0.8907048008171604,
+        "fn": 53,
+        "fp": 161,
+        "precision": 0.8441432720232332,
+        "recall": 0.9427027027027027,
+        "support": 925,
+        "tp": 872
+      },
+      "certificate_license_number": {
+        "f1": 0.8042539049518113,
+        "fn": 342,
+        "fp": 247,
+        "precision": 0.8304735758407688,
+        "recall": 0.779639175257732,
+        "support": 1552,
+        "tp": 1210
+      },
+      "city": {
+        "f1": 0.5567065073041169,
+        "fn": 1723,
+        "fp": 1615,
+        "precision": 0.5648073295607653,
+        "recall": 0.5488347735009165,
+        "support": 3819,
+        "tp": 2096
+      },
+      "company_name": {
+        "f1": 0.8656050007441584,
+        "fn": 2463,
+        "fp": 2052,
+        "precision": 0.8763259402121505,
+        "recall": 0.8551432100217609,
+        "support": 17003,
+        "tp": 14540
+      },
+      "coordinate": {
+        "f1": 0.9561298076923077,
+        "fn": 48,
+        "fp": 98,
+        "precision": 0.9419775014801658,
+        "recall": 0.9707138499084808,
+        "support": 1639,
+        "tp": 1591
+      },
+      "country": {
+        "f1": 0.8540861812778603,
+        "fn": 1154,
+        "fp": 319,
+        "precision": 0.9311015118790497,
+        "recall": 0.7888380603842635,
+        "support": 5465,
+        "tp": 4311
+      },
+      "county": {
+        "f1": 0.9271417133706965,
+        "fn": 110,
+        "fp": 72,
+        "precision": 0.9414634146341463,
+        "recall": 0.9132492113564669,
+        "support": 1268,
+        "tp": 1158
+      },
+      "credit_debit_card": {
+        "f1": 0.9812119608362001,
+        "fn": 21,
+        "fp": 50,
+        "precision": 0.9737394957983193,
+        "recall": 0.9888,
+        "support": 1875,
+        "tp": 1854
+      },
+      "customer_id": {
+        "f1": 0.8773244918552688,
+        "fn": 446,
+        "fp": 405,
+        "precision": 0.8825406032482599,
+        "recall": 0.8721696761249642,
+        "support": 3489,
+        "tp": 3043
+      },
+      "cvv": {
+        "f1": 0.7504078303425775,
+        "fn": 273,
+        "fp": 33,
+        "precision": 0.9330628803245437,
+        "recall": 0.6275579809004093,
+        "support": 733,
+        "tp": 460
+      },
+      "date": {
+        "f1": 0.926170527353376,
+        "fn": 1201,
+        "fp": 1046,
+        "precision": 0.9309114927344782,
+        "recall": 0.9214776070611311,
+        "support": 15295,
+        "tp": 14094
+      },
+      "date_of_birth": {
+        "f1": 0.971958762886598,
+        "fn": 83,
+        "fp": 53,
+        "precision": 0.9780082987551867,
+        "recall": 0.965983606557377,
+        "support": 2440,
+        "tp": 2357
+      },
+      "date_time": {
+        "f1": 0.9510262873604609,
+        "fn": 149,
+        "fp": 123,
+        "precision": 0.9554992764109985,
+        "recall": 0.9465949820788531,
+        "support": 2790,
+        "tp": 2641
+      },
+      "device_identifier": {
+        "f1": 0.7051564565888057,
+        "fn": 266,
+        "fp": 403,
+        "precision": 0.6650041562759768,
+        "recall": 0.7504690431519699,
+        "support": 1066,
+        "tp": 800
+      },
+      "education_level": {
+        "f1": 0.8687384044526901,
+        "fn": 390,
+        "fp": 176,
+        "precision": 0.9141044411908248,
+        "recall": 0.8276623950508175,
+        "support": 2263,
+        "tp": 1873
+      },
+      "email": {
+        "f1": 0.9678320283277642,
+        "fn": 229,
+        "fp": 416,
+        "precision": 0.9588892183022037,
+        "recall": 0.9769432138542086,
+        "support": 9932,
+        "tp": 9703
+      },
+      "employee_id": {
+        "f1": 0.9446185997910136,
+        "fn": 177,
+        "fp": 88,
+        "precision": 0.9625212947189097,
+        "recall": 0.9273697168649979,
+        "support": 2437,
+        "tp": 2260
+      },
+      "employment_status": {
+        "f1": 0.7449612403100775,
+        "fn": 563,
+        "fp": 95,
+        "precision": 0.9100378787878788,
+        "recall": 0.6305774278215223,
+        "support": 1524,
+        "tp": 961
+      },
+      "fax_number": {
+        "f1": 0.437782340862423,
+        "fn": 938,
+        "fp": 431,
+        "precision": 0.5529045643153527,
+        "recall": 0.36233854520734193,
+        "support": 1471,
+        "tp": 533
+      },
+      "first_name": {
+        "f1": 0.7736483497035661,
+        "fn": 3064,
+        "fp": 2052,
+        "precision": 0.8099119962945808,
+        "recall": 0.7404929279241128,
+        "support": 11807,
+        "tp": 8743
+      },
+      "gender": {
+        "f1": 0.9446808510638298,
+        "fn": 48,
+        "fp": 43,
+        "precision": 0.947560975609756,
+        "recall": 0.9418181818181818,
+        "support": 825,
+        "tp": 777
+      },
+      "health_plan_beneficiary_number": {
+        "f1": 0.8431372549019608,
+        "fn": 252,
+        "fp": 132,
+        "precision": 0.8865979381443299,
+        "recall": 0.8037383177570093,
+        "support": 1284,
+        "tp": 1032
+      },
+      "http_cookie": {
+        "f1": 0.8686868686868687,
+        "fn": 155,
+        "fp": 144,
+        "precision": 0.8729037952338923,
+        "recall": 0.8645104895104895,
+        "support": 1144,
+        "tp": 989
+      },
+      "ipv4": {
+        "f1": 0.9437762237762237,
+        "fn": 48,
+        "fp": 153,
+        "precision": 0.9168478260869565,
+        "recall": 0.9723342939481268,
+        "support": 1735,
+        "tp": 1687
+      },
+      "ipv6": {
+        "f1": 0.990923651895355,
+        "fn": 4,
+        "fp": 13,
+        "precision": 0.9861849096705633,
+        "recall": 0.9957081545064378,
+        "support": 932,
+        "tp": 928
+      },
+      "language": {
+        "f1": 0.772588389349629,
+        "fn": 407,
+        "fp": 114,
+        "precision": 0.8858858858858859,
+        "recall": 0.684984520123839,
+        "support": 1292,
+        "tp": 885
+      },
+      "last_name": {
+        "f1": 0.794975167981303,
+        "fn": 1955,
+        "fp": 1554,
+        "precision": 0.8140481033863827,
+        "recall": 0.7767755195250057,
+        "support": 8758,
+        "tp": 6803
+      },
+      "license_plate": {
+        "f1": 0.8436123348017621,
+        "fn": 279,
+        "fp": 147,
+        "precision": 0.8865740740740741,
+        "recall": 0.8046218487394958,
+        "support": 1428,
+        "tp": 1149
+      },
+      "mac_address": {
+        "f1": 0.9851116625310173,
+        "fn": 4,
+        "fp": 32,
+        "precision": 0.9738348323793949,
+        "recall": 0.9966527196652719,
+        "support": 1195,
+        "tp": 1191
+      },
+      "medical_record_number": {
+        "f1": 0.8122013965453877,
+        "fn": 294,
+        "fp": 217,
+        "precision": 0.8358547655068078,
+        "recall": 0.7898498927805575,
+        "support": 1399,
+        "tp": 1105
+      },
+      "national_id": {
+        "f1": 0.36848484848484847,
+        "fn": 462,
+        "fp": 59,
+        "precision": 0.7203791469194313,
+        "recall": 0.247557003257329,
+        "support": 614,
+        "tp": 152
+      },
+      "occupation": {
+        "f1": 0.450530217234634,
+        "fn": 4285,
+        "fp": 1052,
+        "precision": 0.6753086419753086,
+        "recall": 0.33801946547196043,
+        "support": 6473,
+        "tp": 2188
+      },
+      "password": {
+        "f1": 0.8638558094625041,
+        "fn": 326,
+        "fp": 97,
+        "precision": 0.9325920778318276,
+        "recall": 0.8045563549160671,
+        "support": 1668,
+        "tp": 1342
+      },
+      "phone_number": {
+        "f1": 0.8233420756837767,
+        "fn": 620,
+        "fp": 1266,
+        "precision": 0.7763645998940116,
+        "recall": 0.8763708873379861,
+        "support": 5015,
+        "tp": 4395
+      },
+      "pin": {
+        "f1": 0.8357221609702316,
+        "fn": 197,
+        "fp": 250,
+        "precision": 0.8197548666186013,
+        "recall": 0.8523238380809596,
+        "support": 1334,
+        "tp": 1137
+      },
+      "political_view": {
+        "f1": 0.40831758034026466,
+        "fn": 571,
+        "fp": 55,
+        "precision": 0.7970479704797048,
+        "recall": 0.2744599745870394,
+        "support": 787,
+        "tp": 216
+      },
+      "postcode": {
+        "f1": 0.8300163132137031,
+        "fn": 354,
+        "fp": 167,
+        "precision": 0.8839471855455178,
+        "recall": 0.7822878228782287,
+        "support": 1626,
+        "tp": 1272
+      },
+      "race_ethnicity": {
+        "f1": 0.6009433962264151,
+        "fn": 770,
+        "fp": 76,
+        "precision": 0.8934081346423562,
+        "recall": 0.4527363184079602,
+        "support": 1407,
+        "tp": 637
+      },
+      "religious_belief": {
+        "f1": 0.5870580386924616,
+        "fn": 550,
+        "fp": 69,
+        "precision": 0.8644400785854617,
+        "recall": 0.4444444444444444,
+        "support": 990,
+        "tp": 440
+      },
+      "sexuality": {
+        "f1": 0.5854341736694678,
+        "fn": 291,
+        "fp": 5,
+        "precision": 0.9766355140186916,
+        "recall": 0.418,
+        "support": 500,
+        "tp": 209
+      },
+      "ssn": {
+        "f1": 0.8585585585585586,
+        "fn": 16,
+        "fp": 298,
+        "precision": 0.7617905675459632,
+        "recall": 0.9834881320949432,
+        "support": 969,
+        "tp": 953
+      },
+      "state": {
+        "f1": 0.7047820184039825,
+        "fn": 1466,
+        "fp": 491,
+        "precision": 0.8263176512203749,
+        "recall": 0.6144134665965282,
+        "support": 3802,
+        "tp": 2336
+      },
+      "street_address": {
+        "f1": 0.8804017041996348,
+        "fn": 452,
+        "fp": 334,
+        "precision": 0.8964982956306167,
+        "recall": 0.8648729446935725,
+        "support": 3345,
+        "tp": 2893
+      },
+      "swift_bic": {
+        "f1": 0.9030674846625767,
+        "fn": 69,
+        "fp": 168,
+        "precision": 0.8679245283018868,
+        "recall": 0.9411764705882353,
+        "support": 1173,
+        "tp": 1104
+      },
+      "tax_id": {
+        "f1": 0.453551912568306,
+        "fn": 357,
+        "fp": 43,
+        "precision": 0.7942583732057417,
+        "recall": 0.3173996175908222,
+        "support": 523,
+        "tp": 166
+      },
+      "time": {
+        "f1": 0.8105639886461804,
+        "fn": 1130,
+        "fp": 405,
+        "precision": 0.8902141501761995,
+        "recall": 0.7439963751699139,
+        "support": 4414,
+        "tp": 3284
+      },
+      "unique_id": {
+        "f1": 0.20430107526881722,
+        "fn": 404,
+        "fp": 40,
+        "precision": 0.5876288659793815,
+        "recall": 0.12364425162689804,
+        "support": 461,
+        "tp": 57
+      },
+      "url": {
+        "f1": 0.9267018616282301,
+        "fn": 603,
+        "fp": 716,
+        "precision": 0.9209189308592887,
+        "recall": 0.9325578794318309,
+        "support": 8941,
+        "tp": 8338
+      },
+      "user_name": {
+        "f1": 0.3215258855585831,
+        "fn": 2001,
+        "fp": 489,
+        "precision": 0.5468025949953661,
+        "recall": 0.22771130837514472,
+        "support": 2591,
+        "tp": 590
+      },
+      "vehicle_identifier": {
+        "f1": 0.9197833376321899,
+        "fn": 62,
+        "fp": 249,
+        "precision": 0.8774606299212598,
+        "recall": 0.9663956639566396,
+        "support": 1845,
+        "tp": 1783
+      }
+    }
+  }
+}
