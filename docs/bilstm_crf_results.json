@@ -1,0 +1,2836 @@
+{
+  "completed_trials": [
+    {
+      "config": {
+        "char_emb_dim": 16,
+        "char_kernel_sizes": [
+          2,
+          3,
+          4
+        ],
+        "char_num_filters": 16,
+        "dropout": 0.35,
+        "embedding_dim": 64,
+        "hidden_dim": 192,
+        "lr": 0.003,
+        "num_layers": 1,
+        "ortho_proj_dim": 16,
+        "use_ortho": true,
+        "weight_decay": 0.0001,
+        "word_dropout": 0.05
+      },
+      "hyperparameters": {
+        "batch_size": 64,
+        "device": "auto",
+        "epochs": 3,
+        "grad_clip": 5.0,
+        "max_tokens_per_batch": 16384,
+        "max_train_seq_len": 384,
+        "patience": 4,
+        "seed": 42
+      },
+      "run": "1000-pilot-3ep",
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": 1000,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "training": {
+        "best_epoch": 3,
+        "device": "cpu",
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "lr": 0.003,
+            "seconds": 218.32988400012255,
+            "train_loss": 1.1733814529711906,
+            "validation_macro_f1": 0.0,
+            "validation_micro": {
+              "f1": 0.0,
+              "fn": 165034,
+              "fp": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 165034,
+              "tp": 0
+            }
+          },
+          {
+            "epoch": 2,
+            "lr": 0.003,
+            "seconds": 222.8376521000173,
+            "train_loss": 0.6905369495047543,
+            "validation_macro_f1": 0.004362715401342293,
+            "validation_micro": {
+              "f1": 0.05313985334051265,
+              "fn": 158175,
+              "fp": 86256,
+              "precision": 0.07366160124577135,
+              "recall": 0.041561132857471796,
+              "support": 165034,
+              "tp": 6859
+            }
+          },
+          {
+            "epoch": 3,
+            "lr": 0.003,
+            "seconds": 251.92757269996218,
+            "train_loss": 0.46441443132271487,
+            "validation_macro_f1": 0.04053185031944472,
+            "validation_micro": {
+              "f1": 0.18436329169022736,
+              "fn": 142374,
+              "fp": 58125,
+              "precision": 0.2804976171318933,
+              "recall": 0.13730504017354,
+              "support": 165034,
+              "tp": 22660
+            }
+          }
+        ],
+        "epochs_ran": 3,
+        "model_bytes": 3651788,
+        "seconds": 693.1783320999239,
+        "trainable_parameters": 858942,
+        "training_documents": 2331
+      },
+      "validation": {
+        "macro": {
+          "f1": 0.04053185031944472,
+          "precision": 0.04395177991959875,
+          "recall": 0.05265789817033958
+        },
+        "macro_f1": 0.04053185031944472,
+        "micro": {
+          "f1": 0.18436329169022736,
+          "fn": 142374,
+          "fp": 58125,
+          "precision": 0.2804976171318933,
+          "recall": 0.13730504017354,
+          "support": 165034,
+          "tp": 22660
+        },
+        "per_class": {
+          "account_number": {
+            "f1": 0.0,
+            "fn": 2045,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2045,
+            "tp": 0
+          },
+          "age": {
+            "f1": 0.0,
+            "fn": 830,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 830,
+            "tp": 0
+          },
+          "api_key": {
+            "f1": 0.0,
+            "fn": 1267,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1267,
+            "tp": 0
+          },
+          "bank_routing_number": {
+            "f1": 0.0,
+            "fn": 1406,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1406,
+            "tp": 0
+          },
+          "biometric_identifier": {
+            "f1": 0.0,
+            "fn": 2223,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2223,
+            "tp": 0
+          },
+          "blood_type": {
+            "f1": 0.0,
+            "fn": 925,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 925,
+            "tp": 0
+          },
+          "certificate_license_number": {
+            "f1": 0.0,
+            "fn": 1552,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1552,
+            "tp": 0
+          },
+          "city": {
+            "f1": 0.0,
+            "fn": 3819,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 3819,
+            "tp": 0
+          },
+          "company_name": {
+            "f1": 0.0,
+            "fn": 17003,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 17003,
+            "tp": 0
+          },
+          "coordinate": {
+            "f1": 0.0,
+            "fn": 1639,
+            "fp": 17,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1639,
+            "tp": 0
+          },
+          "country": {
+            "f1": 0.0,
+            "fn": 5465,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 5465,
+            "tp": 0
+          },
+          "county": {
+            "f1": 0.0,
+            "fn": 1268,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1268,
+            "tp": 0
+          },
+          "credit_debit_card": {
+            "f1": 0.0,
+            "fn": 1875,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1875,
+            "tp": 0
+          },
+          "customer_id": {
+            "f1": 0.0,
+            "fn": 3489,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 3489,
+            "tp": 0
+          },
+          "cvv": {
+            "f1": 0.0,
+            "fn": 733,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 733,
+            "tp": 0
+          },
+          "date": {
+            "f1": 0.5103120560427179,
+            "fn": 4878,
+            "fp": 15114,
+            "precision": 0.4080137871607066,
+            "recall": 0.6810722458319712,
+            "support": 15295,
+            "tp": 10417
+          },
+          "date_of_birth": {
+            "f1": 0.0,
+            "fn": 2440,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2440,
+            "tp": 0
+          },
+          "date_time": {
+            "f1": 0.04001901140684411,
+            "fn": 2369,
+            "fp": 17829,
+            "precision": 0.023068493150684932,
+            "recall": 0.15089605734767025,
+            "support": 2790,
+            "tp": 421
+          },
+          "device_identifier": {
+            "f1": 0.0,
+            "fn": 1066,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1066,
+            "tp": 0
+          },
+          "education_level": {
+            "f1": 0.0,
+            "fn": 2263,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2263,
+            "tp": 0
+          },
+          "email": {
+            "f1": 0.44937626921961127,
+            "fn": 5285,
+            "fp": 6103,
+            "precision": 0.43227906976744185,
+            "recall": 0.4678815948449456,
+            "support": 9932,
+            "tp": 4647
+          },
+          "employee_id": {
+            "f1": 0.0,
+            "fn": 2437,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2437,
+            "tp": 0
+          },
+          "employment_status": {
+            "f1": 0.0,
+            "fn": 1524,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1524,
+            "tp": 0
+          },
+          "fax_number": {
+            "f1": 0.0,
+            "fn": 1471,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1471,
+            "tp": 0
+          },
+          "first_name": {
+            "f1": 0.0,
+            "fn": 11807,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 11807,
+            "tp": 0
+          },
+          "gender": {
+            "f1": 0.0,
+            "fn": 825,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 825,
+            "tp": 0
+          },
+          "health_plan_beneficiary_number": {
+            "f1": 0.0,
+            "fn": 1284,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1284,
+            "tp": 0
+          },
+          "http_cookie": {
+            "f1": 0.0,
+            "fn": 1144,
+            "fp": 775,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1144,
+            "tp": 0
+          },
+          "ipv4": {
+            "f1": 0.2765876052027544,
+            "fn": 1012,
+            "fp": 2770,
+            "precision": 0.2069853993701689,
+            "recall": 0.41671469740634004,
+            "support": 1735,
+            "tp": 723
+          },
+          "ipv6": {
+            "f1": 0.22453781512605042,
+            "fn": 598,
+            "fp": 1709,
+            "precision": 0.16348507097405776,
+            "recall": 0.3583690987124464,
+            "support": 932,
+            "tp": 334
+          },
+          "language": {
+            "f1": 0.0,
+            "fn": 1292,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1292,
+            "tp": 0
+          },
+          "last_name": {
+            "f1": 0.0,
+            "fn": 8758,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 8758,
+            "tp": 0
+          },
+          "license_plate": {
+            "f1": 0.0,
+            "fn": 1428,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1428,
+            "tp": 0
+          },
+          "mac_address": {
+            "f1": 0.008285004142502071,
+            "fn": 1190,
+            "fp": 7,
+            "precision": 0.4166666666666667,
+            "recall": 0.0041841004184100415,
+            "support": 1195,
+            "tp": 5
+          },
+          "medical_record_number": {
+            "f1": 0.0,
+            "fn": 1399,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1399,
+            "tp": 0
+          },
+          "national_id": {
+            "f1": 0.0,
+            "fn": 614,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 614,
+            "tp": 0
+          },
+          "occupation": {
+            "f1": 0.0,
+            "fn": 6473,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 6473,
+            "tp": 0
+          },
+          "password": {
+            "f1": 0.0,
+            "fn": 1668,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1668,
+            "tp": 0
+          },
+          "phone_number": {
+            "f1": 0.20230226513182326,
+            "fn": 3653,
+            "fp": 7088,
+            "precision": 0.16118343195266271,
+            "recall": 0.2715852442671984,
+            "support": 5015,
+            "tp": 1362
+          },
+          "pin": {
+            "f1": 0.0,
+            "fn": 1334,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1334,
+            "tp": 0
+          },
+          "political_view": {
+            "f1": 0.0,
+            "fn": 787,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 787,
+            "tp": 0
+          },
+          "postcode": {
+            "f1": 0.0,
+            "fn": 1626,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1626,
+            "tp": 0
+          },
+          "race_ethnicity": {
+            "f1": 0.0,
+            "fn": 1407,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1407,
+            "tp": 0
+          },
+          "religious_belief": {
+            "f1": 0.0,
+            "fn": 990,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 990,
+            "tp": 0
+          },
+          "sexuality": {
+            "f1": 0.0,
+            "fn": 500,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 500,
+            "tp": 0
+          },
+          "ssn": {
+            "f1": 0.0,
+            "fn": 969,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 969,
+            "tp": 0
+          },
+          "state": {
+            "f1": 0.0,
+            "fn": 3802,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 3802,
+            "tp": 0
+          },
+          "street_address": {
+            "f1": 0.0,
+            "fn": 3345,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 3345,
+            "tp": 0
+          },
+          "swift_bic": {
+            "f1": 0.0,
+            "fn": 1173,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1173,
+            "tp": 0
+          },
+          "tax_id": {
+            "f1": 0.0,
+            "fn": 523,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 523,
+            "tp": 0
+          },
+          "time": {
+            "f1": 0.04810324599139617,
+            "fn": 4291,
+            "fp": 577,
+            "precision": 0.1757142857142857,
+            "recall": 0.02786588128681468,
+            "support": 4414,
+            "tp": 123
+          },
+          "unique_id": {
+            "f1": 0.0,
+            "fn": 461,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 461,
+            "tp": 0
+          },
+          "url": {
+            "f1": 0.46972849530575994,
+            "fn": 4313,
+            "fp": 6136,
+            "precision": 0.42995169082125606,
+            "recall": 0.51761547925288,
+            "support": 8941,
+            "tp": 4628
+          },
+          "user_name": {
+            "f1": 0.0,
+            "fn": 2591,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 2591,
+            "tp": 0
+          },
+          "vehicle_identifier": {
+            "f1": 0.0,
+            "fn": 1845,
+            "fp": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 1845,
+            "tp": 0
+          }
+        }
+      },
+      "vocab": {
+        "char_vocab_size": 109,
+        "max_vocab_size": null,
+        "min_word_freq": 2,
+        "word_vocab_size": 10111
+      }
+    },
+    {
+      "config": {
+        "char_emb_dim": 20,
+        "char_kernel_sizes": [
+          2,
+          3,
+          4
+        ],
+        "char_num_filters": 20,
+        "dropout": 0.3,
+        "embedding_dim": 80,
+        "hidden_dim": 192,
+        "lr": 0.003,
+        "num_layers": 1,
+        "ortho_proj_dim": 16,
+        "use_ortho": true,
+        "weight_decay": 0.0001,
+        "word_dropout": 0.05
+      },
+      "held_out": {
+        "alignment": {
+          "documents_with_failures": 942,
+          "outcomes": {
+            "exact": 848813,
+            "overlapping_annotation": 24,
+            "partial_boundary": 1456,
+            "token_conflict": 47
+          },
+          "round_trip_micro": {
+            "f1": 0.9982459224901197,
+            "fn": 1527,
+            "fp": 1456,
+            "precision": 0.9982876007475281,
+            "recall": 0.9982042477126797,
+            "support": 850340,
+            "tp": 848813
+          }
+        },
+        "device": "cpu",
+        "model_sha256": "7afb346ea28dd0f434f612ae6ef82183406606490858a5a401a17ef865a9f924",
+        "score_seconds": 936.2067674999125,
+        "scores": {
+          "macro": {
+            "f1": 0.9392273878581905,
+            "precision": 0.951409028338619,
+            "recall": 0.9307910048987917
+          },
+          "macro_f1": 0.9392273878581905,
+          "micro": {
+            "f1": 0.9348378796511031,
+            "fn": 71757,
+            "fp": 36784,
+            "precision": 0.954886572549539,
+            "recall": 0.9156137544982007,
+            "support": 850340,
+            "tp": 778583
+          },
+          "per_class": {
+            "account_number": {
+              "f1": 0.9626436781609196,
+              "fn": 948,
+              "fp": 274,
+              "precision": 0.982895311817217,
+              "recall": 0.9432097286287665,
+              "support": 16693,
+              "tp": 15745
+            },
+            "age": {
+              "f1": 0.8540621185406212,
+              "fn": 870,
+              "fp": 1282,
+              "precision": 0.8308483968861328,
+              "recall": 0.8786102971954792,
+              "support": 7167,
+              "tp": 6297
+            },
+            "api_key": {
+              "f1": 0.9675509756632318,
+              "fn": 254,
+              "fp": 42,
+              "precision": 0.9905723905723905,
+              "recall": 0.9455753160488537,
+              "support": 4667,
+              "tp": 4413
+            },
+            "bank_routing_number": {
+              "f1": 0.9844961240310077,
+              "fn": 226,
+              "fp": 30,
+              "precision": 0.9963226280951214,
+              "recall": 0.9729470912137897,
+              "support": 8354,
+              "tp": 8128
+            },
+            "biometric_identifier": {
+              "f1": 0.9878177966101694,
+              "fn": 189,
+              "fp": 87,
+              "precision": 0.9922851822293163,
+              "recall": 0.9833904561033483,
+              "support": 11379,
+              "tp": 11190
+            },
+            "blood_type": {
+              "f1": 0.9657918552036199,
+              "fn": 203,
+              "fp": 175,
+              "precision": 0.9682453275267646,
+              "recall": 0.9633507853403142,
+              "support": 5539,
+              "tp": 5336
+            },
+            "certificate_license_number": {
+              "f1": 0.9582987207177271,
+              "fn": 118,
+              "fp": 133,
+              "precision": 0.9559164733178654,
+              "recall": 0.960692871419054,
+              "support": 3002,
+              "tp": 2884
+            },
+            "city": {
+              "f1": 0.8902604411724004,
+              "fn": 2264,
+              "fp": 1701,
+              "precision": 0.9043522267206477,
+              "recall": 0.8766010791955088,
+              "support": 18347,
+              "tp": 16083
+            },
+            "company_name": {
+              "f1": 0.8274790543995595,
+              "fn": 12763,
+              "fp": 4781,
+              "precision": 0.897961797033401,
+              "recall": 0.7672556850301804,
+              "support": 54837,
+              "tp": 42074
+            },
+            "coordinate": {
+              "f1": 0.9911423733229126,
+              "fn": 50,
+              "fp": 86,
+              "precision": 0.9888239116309292,
+              "recall": 0.9934717326021674,
+              "support": 7659,
+              "tp": 7609
+            },
+            "country": {
+              "f1": 0.9716590640310864,
+              "fn": 470,
+              "fp": 872,
+              "precision": 0.9634794990995519,
+              "recall": 0.9799787007454739,
+              "support": 23475,
+              "tp": 23005
+            },
+            "county": {
+              "f1": 0.93943259826256,
+              "fn": 733,
+              "fp": 264,
+              "precision": 0.966983491745873,
+              "recall": 0.9134081512108683,
+              "support": 8465,
+              "tp": 7732
+            },
+            "credit_debit_card": {
+              "f1": 0.9897648253769826,
+              "fn": 199,
+              "fp": 63,
+              "precision": 0.9950514492184431,
+              "recall": 0.9845340794279941,
+              "support": 12867,
+              "tp": 12668
+            },
+            "customer_id": {
+              "f1": 0.9709931170108161,
+              "fn": 752,
+              "fp": 428,
+              "precision": 0.9787887798592526,
+              "recall": 0.963320651643742,
+              "support": 20502,
+              "tp": 19750
+            },
+            "cvv": {
+              "f1": 0.9754209810689258,
+              "fn": 180,
+              "fp": 55,
+              "precision": 0.9883425180161085,
+              "recall": 0.962832954780095,
+              "support": 4843,
+              "tp": 4663
+            },
+            "date": {
+              "f1": 0.9523133130740602,
+              "fn": 4141,
+              "fp": 2842,
+              "precision": 0.9608367324440524,
+              "recall": 0.9439397836652361,
+              "support": 73867,
+              "tp": 69726
+            },
+            "date_of_birth": {
+              "f1": 0.991124179055261,
+              "fn": 45,
+              "fp": 278,
+              "precision": 0.9848186981214504,
+              "recall": 0.9975109242767852,
+              "support": 18079,
+              "tp": 18034
+            },
+            "date_time": {
+              "f1": 0.9663188583704159,
+              "fn": 626,
+              "fp": 252,
+              "precision": 0.980384525570172,
+              "recall": 0.9526510853944482,
+              "support": 13221,
+              "tp": 12595
+            },
+            "device_identifier": {
+              "f1": 0.9259336532443146,
+              "fn": 288,
+              "fp": 67,
+              "precision": 0.9706911636045494,
+              "recall": 0.8851216593538094,
+              "support": 2507,
+              "tp": 2219
+            },
+            "education_level": {
+              "f1": 0.8984693315714128,
+              "fn": 1219,
+              "fp": 625,
+              "precision": 0.9288479052823315,
+              "recall": 0.8700149285561953,
+              "support": 9378,
+              "tp": 8159
+            },
+            "email": {
+              "f1": 0.9918616385974983,
+              "fn": 366,
+              "fp": 513,
+              "precision": 0.9905135270077852,
+              "recall": 0.9932134248099388,
+              "support": 53930,
+              "tp": 53564
+            },
+            "employee_id": {
+              "f1": 0.9674397607358501,
+              "fn": 306,
+              "fp": 271,
+              "precision": 0.9693542915300237,
+              "recall": 0.9655327776526245,
+              "support": 8878,
+              "tp": 8572
+            },
+            "employment_status": {
+              "f1": 0.9544593741545676,
+              "fn": 434,
+              "fp": 576,
+              "precision": 0.9483870967741935,
+              "recall": 0.9606099110546379,
+              "support": 11018,
+              "tp": 10584
+            },
+            "fax_number": {
+              "f1": 0.9023316484591554,
+              "fn": 889,
+              "fp": 309,
+              "precision": 0.9471162074276912,
+              "recall": 0.8615911567803207,
+              "support": 6423,
+              "tp": 5534
+            },
+            "first_name": {
+              "f1": 0.9652438769975383,
+              "fn": 3074,
+              "fp": 2757,
+              "precision": 0.9670711606908249,
+              "recall": 0.9634234855966588,
+              "support": 84043,
+              "tp": 80969
+            },
+            "gender": {
+              "f1": 0.9635443694862481,
+              "fn": 218,
+              "fp": 344,
+              "precision": 0.9557328529146828,
+              "recall": 0.9714846304774363,
+              "support": 7645,
+              "tp": 7427
+            },
+            "health_plan_beneficiary_number": {
+              "f1": 0.9857299670691547,
+              "fn": 231,
+              "fp": 68,
+              "precision": 0.9934583934583935,
+              "recall": 0.9781208562227695,
+              "support": 10558,
+              "tp": 10327
+            },
+            "http_cookie": {
+              "f1": 0.9576942871847658,
+              "fn": 240,
+              "fp": 171,
+              "precision": 0.9645448890731909,
+              "recall": 0.9509403107113655,
+              "support": 4892,
+              "tp": 4652
+            },
+            "ipv4": {
+              "f1": 0.9810888252148997,
+              "fn": 86,
+              "fp": 145,
+              "precision": 0.9763728205963826,
+              "recall": 0.9858506087528792,
+              "support": 6078,
+              "tp": 5992
+            },
+            "ipv6": {
+              "f1": 0.989390340459224,
+              "fn": 15,
+              "fp": 52,
+              "precision": 0.9836272040302267,
+              "recall": 0.995221408091749,
+              "support": 3139,
+              "tp": 3124
+            },
+            "language": {
+              "f1": 0.9326939945032454,
+              "fn": 676,
+              "fp": 475,
+              "precision": 0.9437869822485208,
+              "recall": 0.9218587446537972,
+              "support": 8651,
+              "tp": 7975
+            },
+            "last_name": {
+              "f1": 0.9650745991717763,
+              "fn": 2383,
+              "fp": 1758,
+              "precision": 0.9701887368367502,
+              "recall": 0.9600140949056983,
+              "support": 59596,
+              "tp": 57213
+            },
+            "license_plate": {
+              "f1": 0.979757085020243,
+              "fn": 85,
+              "fp": 80,
+              "precision": 0.9803584581389639,
+              "recall": 0.9791564492398235,
+              "support": 4078,
+              "tp": 3993
+            },
+            "mac_address": {
+              "f1": 0.9949393903730729,
+              "fn": 23,
+              "fp": 20,
+              "precision": 0.995290793501295,
+              "recall": 0.9945882352941177,
+              "support": 4250,
+              "tp": 4227
+            },
+            "medical_record_number": {
+              "f1": 0.981846098265896,
+              "fn": 227,
+              "fp": 175,
+              "precision": 0.9841571609632446,
+              "recall": 0.9795458641196612,
+              "support": 11098,
+              "tp": 10871
+            },
+            "national_id": {
+              "f1": 0.950547509713882,
+              "fn": 156,
+              "fp": 124,
+              "precision": 0.9559502664298402,
+              "recall": 0.9452054794520548,
+              "support": 2847,
+              "tp": 2691
+            },
+            "occupation": {
+              "f1": 0.5864923747276688,
+              "fn": 20736,
+              "fp": 2040,
+              "precision": 0.8878627968337731,
+              "recall": 0.4378659726740403,
+              "support": 36888,
+              "tp": 16152
+            },
+            "password": {
+              "f1": 0.9610181818181818,
+              "fn": 378,
+              "fp": 158,
+              "precision": 0.9766444937176645,
+              "recall": 0.9458840372226199,
+              "support": 6985,
+              "tp": 6607
+            },
+            "phone_number": {
+              "f1": 0.9612536664410395,
+              "fn": 498,
+              "fp": 1391,
+              "precision": 0.94396325987995,
+              "recall": 0.979189302131216,
+              "support": 23930,
+              "tp": 23432
+            },
+            "pin": {
+              "f1": 0.9008062726533027,
+              "fn": 367,
+              "fp": 974,
+              "precision": 0.8620982585303695,
+              "recall": 0.9431536555142503,
+              "support": 6456,
+              "tp": 6089
+            },
+            "political_view": {
+              "f1": 0.8747481010696017,
+              "fn": 759,
+              "fp": 857,
+              "precision": 0.8681538461538462,
+              "recall": 0.8814432989690721,
+              "support": 6402,
+              "tp": 5643
+            },
+            "postcode": {
+              "f1": 0.9661179478983538,
+              "fn": 234,
+              "fp": 190,
+              "precision": 0.9695268644747393,
+              "recall": 0.9627329192546584,
+              "support": 6279,
+              "tp": 6045
+            },
+            "race_ethnicity": {
+              "f1": 0.8827098612356883,
+              "fn": 883,
+              "fp": 1340,
+              "precision": 0.8619268418341062,
+              "recall": 0.9045198961937716,
+              "support": 9248,
+              "tp": 8365
+            },
+            "religious_belief": {
+              "f1": 0.9165073295092415,
+              "fn": 505,
+              "fp": 543,
+              "precision": 0.9137410643367753,
+              "recall": 0.9192903947578712,
+              "support": 6257,
+              "tp": 5752
+            },
+            "sexuality": {
+              "f1": 0.93021871745276,
+              "fn": 186,
+              "fp": 283,
+              "precision": 0.9169844529187445,
+              "recall": 0.9438405797101449,
+              "support": 3312,
+              "tp": 3126
+            },
+            "ssn": {
+              "f1": 0.9467760090046631,
+              "fn": 174,
+              "fp": 488,
+              "precision": 0.9234629861982434,
+              "recall": 0.9712966017815903,
+              "support": 6062,
+              "tp": 5888
+            },
+            "state": {
+              "f1": 0.921104033970276,
+              "fn": 2049,
+              "fp": 738,
+              "precision": 0.9566061033692009,
+              "recall": 0.8881428103504749,
+              "support": 18318,
+              "tp": 16269
+            },
+            "street_address": {
+              "f1": 0.9651941891491254,
+              "fn": 601,
+              "fp": 573,
+              "precision": 0.9659960833184974,
+              "recall": 0.9643936252147639,
+              "support": 16879,
+              "tp": 16278
+            },
+            "swift_bic": {
+              "f1": 0.9791796979715843,
+              "fn": 80,
+              "fp": 153,
+              "precision": 0.9728338068181818,
+              "recall": 0.9856089224680697,
+              "support": 5559,
+              "tp": 5479
+            },
+            "tax_id": {
+              "f1": 0.9435857805255023,
+              "fn": 81,
+              "fp": 65,
+              "precision": 0.9494556765163297,
+              "recall": 0.9377880184331797,
+              "support": 1302,
+              "tp": 1221
+            },
+            "time": {
+              "f1": 0.8322464389909044,
+              "fn": 5108,
+              "fp": 2712,
+              "precision": 0.8773405698778833,
+              "recall": 0.7915612503060475,
+              "support": 24506,
+              "tp": 19398
+            },
+            "unique_id": {
+              "f1": 0.7964285714285714,
+              "fn": 439,
+              "fp": 245,
+              "precision": 0.8452305748578648,
+              "recall": 0.7529544175576814,
+              "support": 1777,
+              "tp": 1338
+            },
+            "url": {
+              "f1": 0.9779942753604159,
+              "fn": 604,
+              "fp": 1072,
+              "precision": 0.9720214015398669,
+              "recall": 0.9840410072132534,
+              "support": 37847,
+              "tp": 37243
+            },
+            "user_name": {
+              "f1": 0.9132183334995181,
+              "fn": 2062,
+              "fp": 549,
+              "precision": 0.961573458388745,
+              "recall": 0.869493670886076,
+              "support": 15800,
+              "tp": 13738
+            },
+            "vehicle_identifier": {
+              "f1": 0.9672907251990531,
+              "fn": 66,
+              "fp": 238,
+              "precision": 0.9497147686456793,
+              "recall": 0.9855294891471169,
+              "support": 4561,
+              "tp": 4495
+            }
+          }
+        },
+        "subgroups": {
+          "document_format": {
+            "structured": {
+              "documents": 49422,
+              "macro_f1": 0.9254214671864102,
+              "micro": {
+                "f1": 0.9199321475348413,
+                "fn": 50322,
+                "fp": 23831,
+                "precision": 0.9470207950771201,
+                "recall": 0.8943500962610407,
+                "support": 476309,
+                "tp": 425987
+              }
+            },
+            "unstructured": {
+              "documents": 50578,
+              "macro_f1": 0.9570644871083293,
+              "micro": {
+                "f1": 0.9535033397333622,
+                "fn": 21435,
+                "fp": 12953,
+                "precision": 0.9645656259489152,
+                "recall": 0.9426919159107133,
+                "support": 374031,
+                "tp": 352596
+              }
+            }
+          },
+          "document_length_tokens": {
+            "001-100": {
+              "documents": 22230,
+              "macro_f1": 0.9616432134167384,
+              "micro": {
+                "f1": 0.9672472123133106,
+                "fn": 5539,
+                "fp": 3358,
+                "precision": 0.9750760780820901,
+                "recall": 0.9595430608205331,
+                "support": 136911,
+                "tp": 131372
+              }
+            },
+            "101-250": {
+              "documents": 47738,
+              "macro_f1": 0.9457055246711586,
+              "micro": {
+                "f1": 0.9461192537168452,
+                "fn": 25708,
+                "fp": 13675,
+                "precision": 0.961955554071799,
+                "recall": 0.9307959222678953,
+                "support": 371481,
+                "tp": 345773
+              }
+            },
+            "251-500": {
+              "documents": 24434,
+              "macro_f1": 0.9239356895870158,
+              "micro": {
+                "f1": 0.9157912328820991,
+                "fn": 29019,
+                "fp": 13810,
+                "precision": 0.9440206244071699,
+                "recall": 0.8892011286449006,
+                "support": 261907,
+                "tp": 232888
+              }
+            },
+            "501+": {
+              "documents": 5598,
+              "macro_f1": 0.9087381206986936,
+              "micro": {
+                "f1": 0.8871948852017705,
+                "fn": 11491,
+                "fp": 5941,
+                "precision": 0.9202453987730062,
+                "recall": 0.8564360765107882,
+                "support": 80041,
+                "tp": 68550
+              }
+            }
+          },
+          "domain": {
+            "Access Control Systems": {
+              "documents": 3728,
+              "macro_f1": 0.9363710229445206,
+              "micro": {
+                "f1": 0.956694669541298,
+                "fn": 1605,
+                "fp": 725,
+                "precision": 0.9726022220542665,
+                "recall": 0.9412991002852754,
+                "support": 27342,
+                "tp": 25737
+              }
+            },
+            "Advertising": {
+              "documents": 3464,
+              "macro_f1": 0.9245932585677973,
+              "micro": {
+                "f1": 0.9141566765184472,
+                "fn": 3576,
+                "fp": 1594,
+                "precision": 0.9452647483002541,
+                "recall": 0.8850308641975309,
+                "support": 31104,
+                "tp": 27528
+              }
+            },
+            "Automobile": {
+              "documents": 3066,
+              "macro_f1": 0.9189638552304381,
+              "micro": {
+                "f1": 0.9596464157752962,
+                "fn": 948,
+                "fp": 595,
+                "precision": 0.9685883222468589,
+                "recall": 0.9508681005441825,
+                "support": 19295,
+                "tp": 18347
+              }
+            },
+            "Banking": {
+              "documents": 3840,
+              "macro_f1": 0.9304371223804414,
+              "micro": {
+                "f1": 0.9389126023371352,
+                "fn": 2215,
+                "fp": 1277,
+                "precision": 0.9545761747234376,
+                "recall": 0.9237547760834395,
+                "support": 29051,
+                "tp": 26836
+              }
+            },
+            "Brokerage": {
+              "documents": 3762,
+              "macro_f1": 0.9362786891968953,
+              "micro": {
+                "f1": 0.9483843199576215,
+                "fn": 2098,
+                "fp": 1020,
+                "precision": 0.9656160458452722,
+                "recall": 0.9317568226913444,
+                "support": 30743,
+                "tp": 28645
+              }
+            },
+            "Casualty": {
+              "documents": 3464,
+              "macro_f1": 0.9404280213342883,
+              "micro": {
+                "f1": 0.9569201399936367,
+                "fn": 1784,
+                "fp": 924,
+                "precision": 0.9701935483870968,
+                "recall": 0.9440050219711237,
+                "support": 31860,
+                "tp": 30076
+              }
+            },
+            "Consulting": {
+              "documents": 3620,
+              "macro_f1": 0.9231235850701578,
+              "micro": {
+                "f1": 0.9112220533970046,
+                "fn": 4479,
+                "fp": 1656,
+                "precision": 0.9500316828098126,
+                "recall": 0.8754587921254587,
+                "support": 35964,
+                "tp": 31485
+              }
+            },
+            "Credit": {
+              "documents": 3714,
+              "macro_f1": 0.9292709147740144,
+              "micro": {
+                "f1": 0.9632165879224928,
+                "fn": 1256,
+                "fp": 667,
+                "precision": 0.9741923002514993,
+                "recall": 0.952485435424075,
+                "support": 26434,
+                "tp": 25178
+              }
+            },
+            "Disability": {
+              "documents": 3634,
+              "macro_f1": 0.9376311988807962,
+              "micro": {
+                "f1": 0.9576787267795916,
+                "fn": 1726,
+                "fp": 755,
+                "precision": 0.9738083674460556,
+                "recall": 0.9420747055072658,
+                "support": 29797,
+                "tp": 28071
+              }
+            },
+            "Elections": {
+              "documents": 3392,
+              "macro_f1": 0.9270114978621614,
+              "micro": {
+                "f1": 0.9355545530708256,
+                "fn": 2434,
+                "fp": 1566,
+                "precision": 0.9488235294117647,
+                "recall": 0.922651582560061,
+                "support": 31468,
+                "tp": 29034
+              }
+            },
+            "Environmental": {
+              "documents": 3146,
+              "macro_f1": 0.9467126392416811,
+              "micro": {
+                "f1": 0.9508671482307514,
+                "fn": 2012,
+                "fp": 940,
+                "precision": 0.9681409930520251,
+                "recall": 0.934198907675704,
+                "support": 30577,
+                "tp": 28565
+              }
+            },
+            "Fitness": {
+              "documents": 3258,
+              "macro_f1": 0.906842500547866,
+              "micro": {
+                "f1": 0.892924962866866,
+                "fn": 3851,
+                "fp": 1844,
+                "precision": 0.9279406017975772,
+                "recall": 0.8604558466499982,
+                "support": 27597,
+                "tp": 23746
+              }
+            },
+            "Health": {
+              "documents": 3558,
+              "macro_f1": 0.9106898774480592,
+              "micro": {
+                "f1": 0.9510685888749204,
+                "fn": 2111,
+                "fp": 886,
+                "precision": 0.9704784752765561,
+                "recall": 0.9324198866728559,
+                "support": 31237,
+                "tp": 29126
+              }
+            },
+            "Healthcare Providers": {
+              "documents": 3500,
+              "macro_f1": 0.9196352655674571,
+              "micro": {
+                "f1": 0.9274332180866475,
+                "fn": 2569,
+                "fp": 1188,
+                "precision": 0.9528496586759803,
+                "recall": 0.9033374722504421,
+                "support": 26577,
+                "tp": 24008
+              }
+            },
+            "Human Resources": {
+              "documents": 3566,
+              "macro_f1": 0.919437610413109,
+              "micro": {
+                "f1": 0.9233648328873904,
+                "fn": 3636,
+                "fp": 1319,
+                "precision": 0.957683670195701,
+                "recall": 0.8914205512586975,
+                "support": 33487,
+                "tp": 29851
+              }
+            },
+            "Information Technology": {
+              "documents": 3786,
+              "macro_f1": 0.8724845786066874,
+              "micro": {
+                "f1": 0.9309014380918976,
+                "fn": 2102,
+                "fp": 1641,
+                "precision": 0.9388917852089074,
+                "recall": 0.9230459454512173,
+                "support": 27315,
+                "tp": 25213
+              }
+            },
+            "Insurance": {
+              "documents": 3104,
+              "macro_f1": 0.9189517289922778,
+              "micro": {
+                "f1": 0.9444914641950334,
+                "fn": 1699,
+                "fp": 990,
+                "precision": 0.9585201324003855,
+                "recall": 0.9308675130208334,
+                "support": 24576,
+                "tp": 22877
+              }
+            },
+            "Investment": {
+              "documents": 3496,
+              "macro_f1": 0.9281009791129335,
+              "micro": {
+                "f1": 0.9605768506664658,
+                "fn": 1351,
+                "fp": 743,
+                "precision": 0.9716995505446789,
+                "recall": 0.9497059042513588,
+                "support": 26862,
+                "tp": 25511
+              }
+            },
+            "Life": {
+              "documents": 3632,
+              "macro_f1": 0.9512476365093373,
+              "micro": {
+                "f1": 0.9657442766041499,
+                "fn": 1216,
+                "fp": 605,
+                "precision": 0.9769734338128949,
+                "recall": 0.9547703180212014,
+                "support": 26885,
+                "tp": 25669
+              }
+            },
+            "Marketing": {
+              "documents": 3622,
+              "macro_f1": 0.9225907412994903,
+              "micro": {
+                "f1": 0.8979104282231276,
+                "fn": 4342,
+                "fp": 1897,
+                "precision": 0.9353310152041999,
+                "recall": 0.8633688914062746,
+                "support": 31779,
+                "tp": 27437
+              }
+            },
+            "Mortgage": {
+              "documents": 3230,
+              "macro_f1": 0.9266537614518533,
+              "micro": {
+                "f1": 0.933365129113579,
+                "fn": 2536,
+                "fp": 1376,
+                "precision": 0.95217905053173,
+                "recall": 0.9152802832899044,
+                "support": 29934,
+                "tp": 27398
+              }
+            },
+            "Product": {
+              "documents": 2812,
+              "macro_f1": 0.9284381753824991,
+              "micro": {
+                "f1": 0.9210497459702475,
+                "fn": 3017,
+                "fp": 1303,
+                "precision": 0.9508338993283526,
+                "recall": 0.8930748511482847,
+                "support": 28216,
+                "tp": 25199
+              }
+            },
+            "Property": {
+              "documents": 2930,
+              "macro_f1": 0.9007983807692116,
+              "micro": {
+                "f1": 0.9477339255072171,
+                "fn": 1681,
+                "fp": 908,
+                "precision": 0.9627578852385054,
+                "recall": 0.9331716625586388,
+                "support": 25154,
+                "tp": 23473
+              }
+            },
+            "Public Safety": {
+              "documents": 3084,
+              "macro_f1": 0.9254825499179957,
+              "micro": {
+                "f1": 0.9354358367378107,
+                "fn": 2287,
+                "fp": 1095,
+                "precision": 0.9572182066809923,
+                "recall": 0.9146227647739575,
+                "support": 26787,
+                "tp": 24500
+              }
+            },
+            "Services": {
+              "documents": 3574,
+              "macro_f1": 0.9304471704143168,
+              "micro": {
+                "f1": 0.9353282670142004,
+                "fn": 2616,
+                "fp": 1205,
+                "precision": 0.9582119572756277,
+                "recall": 0.9135120838430257,
+                "support": 30247,
+                "tp": 27631
+              }
+            },
+            "Social Science": {
+              "documents": 3576,
+              "macro_f1": 0.9061913454208513,
+              "micro": {
+                "f1": 0.910445155659005,
+                "fn": 4729,
+                "fp": 2966,
+                "precision": 0.9295168841044652,
+                "recall": 0.8921403156646291,
+                "support": 43844,
+                "tp": 39115
+              }
+            },
+            "Sports": {
+              "documents": 3190,
+              "macro_f1": 0.8904566762240441,
+              "micro": {
+                "f1": 0.887675533069512,
+                "fn": 4306,
+                "fp": 2421,
+                "precision": 0.9165229984139025,
+                "recall": 0.8605885971444297,
+                "support": 30887,
+                "tp": 26581
+              }
+            },
+            "Travel": {
+              "documents": 3458,
+              "macro_f1": 0.9201047179112057,
+              "micro": {
+                "f1": 0.9443242251971392,
+                "fn": 1803,
+                "fp": 1233,
+                "precision": 0.9542994810971089,
+                "recall": 0.9345553539019964,
+                "support": 27550,
+                "tp": 25747
+              }
+            },
+            "User Account and Transaction Services": {
+              "documents": 3794,
+              "macro_f1": 0.9234757838056503,
+              "micro": {
+                "f1": 0.9417368468713212,
+                "fn": 1772,
+                "fp": 1445,
+                "precision": 0.9473473254627606,
+                "recall": 0.9361924309531525,
+                "support": 27771,
+                "tp": 25999
+              }
+            }
+          },
+          "entity_frequency_tier": {
+            "frequent (>=1000)": {
+              "categories": 55,
+              "f1": 0.9348378796511031,
+              "macro_f1": 0.9392273878581905,
+              "precision": 0.954886572549539,
+              "recall": 0.9156137544982007,
+              "support": 850340
+            }
+          },
+          "locale": {
+            "intl": {
+              "documents": 50000,
+              "macro_f1": 0.9166458023659952,
+              "micro": {
+                "f1": 0.9331344449857466,
+                "fn": 35033,
+                "fp": 20417,
+                "precision": 0.9498760218987062,
+                "recall": 0.9169727879870884,
+                "support": 421946,
+                "tp": 386913
+              }
+            },
+            "us": {
+              "documents": 50000,
+              "macro_f1": 0.94395845139356,
+              "micro": {
+                "f1": 0.9365267427916947,
+                "fn": 36724,
+                "fp": 16367,
+                "precision": 0.9598884414893747,
+                "recall": 0.9142751765897749,
+                "support": 428394,
+                "tp": 391670
+              }
+            }
+          }
+        }
+      },
+      "hyperparameters": {
+        "batch_size": 48,
+        "device": "auto",
+        "epochs": 3,
+        "grad_clip": 5.0,
+        "max_tokens_per_batch": 12288,
+        "max_train_seq_len": 384,
+        "patience": 3,
+        "seed": 42
+      },
+      "model_sha256": "7afb346ea28dd0f434f612ae6ef82183406606490858a5a401a17ef865a9f924",
+      "run": "80000-full-3ep",
+      "split": {
+        "excluded_train_duplicate_text_rows": 0,
+        "max_train_groups": null,
+        "seed": 42,
+        "validation_fraction": 0.2
+      },
+      "training": {
+        "best_epoch": 3,
+        "device": "cpu",
+        "epoch_history": [
+          {
+            "epoch": 1,
+            "lr": 0.003,
+            "seconds": 3672.1515866001137,
+            "train_loss": 0.1181749868034301,
+            "validation_macro_f1": 0.8998430467877258,
+            "validation_micro": {
+              "f1": 0.9094833144014982,
+              "fn": 16911,
+              "fp": 12573,
+              "precision": 0.9217590979240304,
+              "recall": 0.8975302058969666,
+              "support": 165034,
+              "tp": 148123
+            }
+          },
+          {
+            "epoch": 2,
+            "lr": 0.003,
+            "seconds": 4337.574694399955,
+            "train_loss": 0.028109153247773095,
+            "validation_macro_f1": 0.9314663955109139,
+            "validation_micro": {
+              "f1": 0.9347490608611181,
+              "fn": 12998,
+              "fp": 8228,
+              "precision": 0.9486597114760645,
+              "recall": 0.9212404716603851,
+              "support": 165034,
+              "tp": 152036
+            }
+          },
+          {
+            "epoch": 3,
+            "lr": 0.003,
+            "seconds": 6144.438272800064,
+            "train_loss": 0.020526139976782945,
+            "validation_macro_f1": 0.9389927758549823,
+            "validation_micro": {
+              "f1": 0.9417229027359836,
+              "fn": 12158,
+              "fp": 6763,
+              "precision": 0.9576356654702172,
+              "recall": 0.926330331931602,
+              "support": 165034,
+              "tp": 152876
+            }
+          }
+        ],
+        "epochs_ran": 3,
+        "model_bytes": 30250636,
+        "seconds": 14154.69827419985,
+        "trainable_parameters": 7092786,
+        "training_documents": 92067
+      },
+      "validation": {
+        "macro": {
+          "f1": 0.9389927758549823,
+          "precision": 0.9513099674884643,
+          "recall": 0.9304975661656818
+        },
+        "macro_f1": 0.9389927758549823,
+        "micro": {
+          "f1": 0.9417229027359836,
+          "fn": 12158,
+          "fp": 6763,
+          "precision": 0.9576356654702172,
+          "recall": 0.926330331931602,
+          "support": 165034,
+          "tp": 152876
+        },
+        "per_class": {
+          "account_number": {
+            "f1": 0.958041958041958,
+            "fn": 127,
+            "fp": 41,
+            "precision": 0.9790709545686574,
+            "recall": 0.9378973105134474,
+            "support": 2045,
+            "tp": 1918
+          },
+          "age": {
+            "f1": 0.8289855072463768,
+            "fn": 115,
+            "fp": 180,
+            "precision": 0.7988826815642458,
+            "recall": 0.8614457831325302,
+            "support": 830,
+            "tp": 715
+          },
+          "api_key": {
+            "f1": 0.9743589743589743,
+            "fn": 51,
+            "fp": 13,
+            "precision": 0.9894222945484134,
+            "recall": 0.9597474348855565,
+            "support": 1267,
+            "tp": 1216
+          },
+          "bank_routing_number": {
+            "f1": 0.9826589595375722,
+            "fn": 46,
+            "fp": 2,
+            "precision": 0.9985315712187959,
+            "recall": 0.9672830725462305,
+            "support": 1406,
+            "tp": 1360
+          },
+          "biometric_identifier": {
+            "f1": 0.9880280099390106,
+            "fn": 36,
+            "fp": 17,
+            "precision": 0.9922867513611615,
+            "recall": 0.9838056680161943,
+            "support": 2223,
+            "tp": 2187
+          },
+          "blood_type": {
+            "f1": 0.9312227074235808,
+            "fn": 72,
+            "fp": 54,
+            "precision": 0.9404630650496141,
+            "recall": 0.9221621621621622,
+            "support": 925,
+            "tp": 853
+          },
+          "certificate_license_number": {
+            "f1": 0.9782820097244732,
+            "fn": 43,
+            "fp": 24,
+            "precision": 0.9843444227005871,
+            "recall": 0.9722938144329897,
+            "support": 1552,
+            "tp": 1509
+          },
+          "city": {
+            "f1": 0.9072219293621507,
+            "fn": 377,
+            "fp": 327,
+            "precision": 0.913239586097108,
+            "recall": 0.9012830583922493,
+            "support": 3819,
+            "tp": 3442
+          },
+          "company_name": {
+            "f1": 0.9475151227612383,
+            "fn": 1026,
+            "fp": 744,
+            "precision": 0.9555050535255069,
+            "recall": 0.9396577074633888,
+            "support": 17003,
+            "tp": 15977
+          },
+          "coordinate": {
+            "f1": 0.988163884673748,
+            "fn": 11,
+            "fp": 28,
+            "precision": 0.9830917874396136,
+            "recall": 0.9932885906040269,
+            "support": 1639,
+            "tp": 1628
+          },
+          "country": {
+            "f1": 0.9765831435079727,
+            "fn": 106,
+            "fp": 151,
+            "precision": 0.972595281306715,
+            "recall": 0.9806038426349497,
+            "support": 5465,
+            "tp": 5359
+          },
+          "county": {
+            "f1": 0.9750297265160524,
+            "fn": 38,
+            "fp": 25,
+            "precision": 0.9800796812749004,
+            "recall": 0.9700315457413249,
+            "support": 1268,
+            "tp": 1230
+          },
+          "credit_debit_card": {
+            "f1": 0.9900564364418167,
+            "fn": 33,
+            "fp": 4,
+            "precision": 0.9978331527627302,
+            "recall": 0.9824,
+            "support": 1875,
+            "tp": 1842
+          },
+          "customer_id": {
+            "f1": 0.960940903150864,
+            "fn": 180,
+            "fp": 89,
+            "precision": 0.9738081224249558,
+            "recall": 0.9484092863284609,
+            "support": 3489,
+            "tp": 3309
+          },
+          "cvv": {
+            "f1": 0.9597222222222223,
+            "fn": 42,
+            "fp": 16,
+            "precision": 0.9773691654879774,
+            "recall": 0.9427012278308322,
+            "support": 733,
+            "tp": 691
+          },
+          "date": {
+            "f1": 0.9454939711535303,
+            "fn": 906,
+            "fp": 753,
+            "precision": 0.9502707700435874,
+            "recall": 0.9407649558679307,
+            "support": 15295,
+            "tp": 14389
+          },
+          "date_of_birth": {
+            "f1": 0.9896066843285103,
+            "fn": 12,
+            "fp": 39,
+            "precision": 0.9841913254965545,
+            "recall": 0.9950819672131147,
+            "support": 2440,
+            "tp": 2428
+          },
+          "date_time": {
+            "f1": 0.9621719457013574,
+            "fn": 132,
+            "fp": 77,
+            "precision": 0.9718464351005485,
+            "recall": 0.9526881720430107,
+            "support": 2790,
+            "tp": 2658
+          },
+          "device_identifier": {
+            "f1": 0.9222387320455672,
+            "fn": 135,
+            "fp": 22,
+            "precision": 0.9769150052465897,
+            "recall": 0.873358348968105,
+            "support": 1066,
+            "tp": 931
+          },
+          "education_level": {
+            "f1": 0.8752293577981651,
+            "fn": 355,
+            "fp": 189,
+            "precision": 0.9098712446351931,
+            "recall": 0.8431285903667698,
+            "support": 2263,
+            "tp": 1908
+          },
+          "email": {
+            "f1": 0.9929113669498768,
+            "fn": 57,
+            "fp": 84,
+            "precision": 0.9915654182146801,
+            "recall": 0.9942609746274668,
+            "support": 9932,
+            "tp": 9875
+          },
+          "employee_id": {
+            "f1": 0.9674341422941298,
+            "fn": 105,
+            "fp": 52,
+            "precision": 0.9781879194630873,
+            "recall": 0.9569142388182191,
+            "support": 2437,
+            "tp": 2332
+          },
+          "employment_status": {
+            "f1": 0.9116790682626982,
+            "fn": 115,
+            "fp": 158,
+            "precision": 0.8991703892788768,
+            "recall": 0.9245406824146981,
+            "support": 1524,
+            "tp": 1409
+          },
+          "fax_number": {
+            "f1": 0.8850698174006445,
+            "fn": 235,
+            "fp": 86,
+            "precision": 0.9349470499243571,
+            "recall": 0.840244731475187,
+            "support": 1471,
+            "tp": 1236
+          },
+          "first_name": {
+            "f1": 0.9622489277676335,
+            "fn": 477,
+            "fp": 412,
+            "precision": 0.9649122807017544,
+            "recall": 0.9596002371474549,
+            "support": 11807,
+            "tp": 11330
+          },
+          "gender": {
+            "f1": 0.96415770609319,
+            "fn": 18,
+            "fp": 42,
+            "precision": 0.950530035335689,
+            "recall": 0.9781818181818182,
+            "support": 825,
+            "tp": 807
+          },
+          "health_plan_beneficiary_number": {
+            "f1": 0.9792725850606179,
+            "fn": 32,
+            "fp": 21,
+            "precision": 0.983503534956795,
+            "recall": 0.9750778816199377,
+            "support": 1284,
+            "tp": 1252
+          },
+          "http_cookie": {
+            "f1": 0.9370755998189226,
+            "fn": 109,
+            "fp": 30,
+            "precision": 0.971830985915493,
+            "recall": 0.9047202797202797,
+            "support": 1144,
+            "tp": 1035
+          },
+          "ipv4": {
+            "f1": 0.9839541547277937,
+            "fn": 18,
+            "fp": 38,
+            "precision": 0.9783475783475784,
+            "recall": 0.9896253602305476,
+            "support": 1735,
+            "tp": 1717
+          },
+          "ipv6": {
+            "f1": 0.990923651895355,
+            "fn": 4,
+            "fp": 13,
+            "precision": 0.9861849096705633,
+            "recall": 0.9957081545064378,
+            "support": 932,
+            "tp": 928
+          },
+          "language": {
+            "f1": 0.9225933202357564,
+            "fn": 118,
+            "fp": 79,
+            "precision": 0.936951316839585,
+            "recall": 0.9086687306501547,
+            "support": 1292,
+            "tp": 1174
+          },
+          "last_name": {
+            "f1": 0.9627028893749281,
+            "fn": 395,
+            "fp": 253,
+            "precision": 0.970636025998143,
+            "recall": 0.954898378625257,
+            "support": 8758,
+            "tp": 8363
+          },
+          "license_plate": {
+            "f1": 0.9817927170868347,
+            "fn": 26,
+            "fp": 26,
+            "precision": 0.9817927170868347,
+            "recall": 0.9817927170868347,
+            "support": 1428,
+            "tp": 1402
+          },
+          "mac_address": {
+            "f1": 0.9896049896049897,
+            "fn": 5,
+            "fp": 20,
+            "precision": 0.9834710743801653,
+            "recall": 0.99581589958159,
+            "support": 1195,
+            "tp": 1190
+          },
+          "medical_record_number": {
+            "f1": 0.9709781440343963,
+            "fn": 44,
+            "fp": 37,
+            "precision": 0.9734195402298851,
+            "recall": 0.9685489635453896,
+            "support": 1399,
+            "tp": 1355
+          },
+          "national_id": {
+            "f1": 0.9348534201954397,
+            "fn": 40,
+            "fp": 40,
+            "precision": 0.9348534201954397,
+            "recall": 0.9348534201954397,
+            "support": 614,
+            "tp": 574
+          },
+          "occupation": {
+            "f1": 0.5340801014477439,
+            "fn": 3946,
+            "fp": 463,
+            "precision": 0.8451505016722408,
+            "recall": 0.390390854317936,
+            "support": 6473,
+            "tp": 2527
+          },
+          "password": {
+            "f1": 0.9627367135003054,
+            "fn": 92,
+            "fp": 30,
+            "precision": 0.9813200498132005,
+            "recall": 0.9448441247002398,
+            "support": 1668,
+            "tp": 1576
+          },
+          "phone_number": {
+            "f1": 0.9561643835616438,
+            "fn": 129,
+            "fp": 319,
+            "precision": 0.9387127761767531,
+            "recall": 0.9742771684945164,
+            "support": 5015,
+            "tp": 4886
+          },
+          "pin": {
+            "f1": 0.9073941134242641,
+            "fn": 70,
+            "fp": 188,
+            "precision": 0.8705234159779615,
+            "recall": 0.9475262368815592,
+            "support": 1334,
+            "tp": 1264
+          },
+          "political_view": {
+            "f1": 0.9021113243761996,
+            "fn": 82,
+            "fp": 71,
+            "precision": 0.9085051546391752,
+            "recall": 0.8958068614993647,
+            "support": 787,
+            "tp": 705
+          },
+          "postcode": {
+            "f1": 0.9582941360928191,
+            "fn": 98,
+            "fp": 35,
+            "precision": 0.9776071657069738,
+            "recall": 0.939729397293973,
+            "support": 1626,
+            "tp": 1528
+          },
+          "race_ethnicity": {
+            "f1": 0.8931970391258371,
+            "fn": 140,
+            "fp": 163,
+            "precision": 0.8860139860139861,
+            "recall": 0.900497512437811,
+            "support": 1407,
+            "tp": 1267
+          },
+          "religious_belief": {
+            "f1": 0.9240183579806222,
+            "fn": 84,
+            "fp": 65,
+            "precision": 0.933058702368692,
+            "recall": 0.9151515151515152,
+            "support": 990,
+            "tp": 906
+          },
+          "sexuality": {
+            "f1": 0.9398797595190381,
+            "fn": 31,
+            "fp": 29,
+            "precision": 0.9417670682730924,
+            "recall": 0.938,
+            "support": 500,
+            "tp": 469
+          },
+          "ssn": {
+            "f1": 0.9319899244332494,
+            "fn": 44,
+            "fp": 91,
+            "precision": 0.9104330708661418,
+            "recall": 0.9545923632610939,
+            "support": 969,
+            "tp": 925
+          },
+          "state": {
+            "f1": 0.9196282121377802,
+            "fn": 438,
+            "fp": 150,
+            "precision": 0.9573136027319294,
+            "recall": 0.884797475013151,
+            "support": 3802,
+            "tp": 3364
+          },
+          "street_address": {
+            "f1": 0.9588261715825722,
+            "fn": 143,
+            "fp": 132,
+            "precision": 0.9604079184163168,
+            "recall": 0.9572496263079223,
+            "support": 3345,
+            "tp": 3202
+          },
+          "swift_bic": {
+            "f1": 0.9792986903253063,
+            "fn": 14,
+            "fp": 35,
+            "precision": 0.9706867671691792,
+            "recall": 0.9880647911338448,
+            "support": 1173,
+            "tp": 1159
+          },
+          "tax_id": {
+            "f1": 0.9551954242135366,
+            "fn": 22,
+            "fp": 25,
+            "precision": 0.9524714828897338,
+            "recall": 0.9579349904397706,
+            "support": 523,
+            "tp": 501
+          },
+          "time": {
+            "f1": 0.8877338877338877,
+            "fn": 571,
+            "fp": 401,
+            "precision": 0.9055136663524976,
+            "recall": 0.8706388763026733,
+            "support": 4414,
+            "tp": 3843
+          },
+          "unique_id": {
+            "f1": 0.7904869762174406,
+            "fn": 112,
+            "fp": 73,
+            "precision": 0.8270142180094787,
+            "recall": 0.7570498915401301,
+            "support": 461,
+            "tp": 349
+          },
+          "url": {
+            "f1": 0.9866071428571429,
+            "fn": 101,
+            "fp": 139,
+            "precision": 0.9845194342354382,
+            "recall": 0.9887037244156135,
+            "support": 8941,
+            "tp": 8840
+          },
+          "user_name": {
+            "f1": 0.9042098840756558,
+            "fn": 368,
+            "fp": 103,
+            "precision": 0.9557179707652622,
+            "recall": 0.8579698957931301,
+            "support": 2591,
+            "tp": 2223
+          },
+          "vehicle_identifier": {
+            "f1": 0.9739457426806339,
+            "fn": 32,
+            "fp": 65,
+            "precision": 0.9653887113951012,
+            "recall": 0.9826558265582656,
+            "support": 1845,
+            "tp": 1813
+          }
+        }
+      },
+      "validation_subgroups": {
+        "document_format": {
+          "structured": {
+            "documents": 9716,
+            "macro_f1": 0.9230471414272585,
+            "micro": {
+              "f1": 0.9267105512302157,
+              "fn": 8630,
+              "fp": 4530,
+              "precision": 0.9483648881239243,
+              "recall": 0.9060230205486165,
+              "support": 91831,
+              "tp": 83201
+            }
+          },
+          "unstructured": {
+            "documents": 10284,
+            "macro_f1": 0.9589720988979331,
+            "micro": {
+              "f1": 0.9602993570439181,
+              "fn": 3528,
+              "fp": 2233,
+              "precision": 0.9689464315514268,
+              "recall": 0.9518052538830376,
+              "support": 73203,
+              "tp": 69675
+            }
+          }
+        },
+        "document_length_tokens": {
+          "001-100": {
+            "documents": 4128,
+            "macro_f1": 0.9621218494622018,
+            "micro": {
+              "f1": 0.96860223973455,
+              "fn": 925,
+              "fp": 589,
+              "precision": 0.9753988806281848,
+              "recall": 0.9618996622456545,
+              "support": 24278,
+              "tp": 23353
+            }
+          },
+          "101-250": {
+            "documents": 9604,
+            "macro_f1": 0.9458617969244769,
+            "micro": {
+              "f1": 0.9505086376434302,
+              "fn": 4494,
+              "fp": 2502,
+              "precision": 0.9640945424278519,
+              "recall": 0.9373003139169864,
+              "support": 71675,
+              "tp": 67181
+            }
+          },
+          "251-500": {
+            "documents": 4963,
+            "macro_f1": 0.924860044733889,
+            "micro": {
+              "f1": 0.9283768658564368,
+              "fn": 4714,
+              "fp": 2517,
+              "precision": 0.9490289787570118,
+              "recall": 0.9086044437550894,
+              "support": 51578,
+              "tp": 46864
+            }
+          },
+          "501+": {
+            "documents": 1305,
+            "macro_f1": 0.9040221807600367,
+            "micro": {
+              "f1": 0.906843215373799,
+              "fn": 2025,
+              "fp": 1155,
+              "precision": 0.930559730655925,
+              "recall": 0.8843055476204079,
+              "support": 17503,
+              "tp": 15478
+            }
+          }
+        },
+        "domain": {
+          "Agriculture": {
+            "documents": 534,
+            "macro_f1": 0.9264188117744414,
+            "micro": {
+              "f1": 0.9518882565959649,
+              "fn": 309,
+              "fp": 156,
+              "precision": 0.9671993271656855,
+              "recall": 0.9370543898961092,
+              "support": 4909,
+              "tp": 4600
+            }
+          },
+          "Automotive": {
+            "documents": 680,
+            "macro_f1": 0.9361078452725863,
+            "micro": {
+              "f1": 0.954488989271598,
+              "fn": 239,
+              "fp": 164,
+              "precision": 0.9626423690205012,
+              "recall": 0.9464725643896976,
+              "support": 4465,
+              "tp": 4226
+            }
+          },
+          "Biotechnology": {
+            "documents": 704,
+            "macro_f1": 0.949129355020735,
+            "micro": {
+              "f1": 0.9560884459669885,
+              "fn": 388,
+              "fp": 176,
+              "precision": 0.9721342621912603,
+              "recall": 0.9405637254901961,
+              "support": 6528,
+              "tp": 6140
+            }
+          },
+          "Chemicals": {
+            "documents": 416,
+            "macro_f1": 0.9350693570981293,
+            "micro": {
+              "f1": 0.9523358585858586,
+              "fn": 217,
+              "fp": 85,
+              "precision": 0.9725983236621535,
+              "recall": 0.9329004329004329,
+              "support": 3234,
+              "tp": 3017
+            }
+          },
+          "Civil Rights": {
+            "documents": 714,
+            "macro_f1": 0.9261038404107504,
+            "micro": {
+              "f1": 0.9314264207753105,
+              "fn": 581,
+              "fp": 330,
+              "precision": 0.9493632039281878,
+              "recall": 0.9141548463356974,
+              "support": 6768,
+              "tp": 6187
+            }
+          },
+          "Construction": {
+            "documents": 612,
+            "macro_f1": 0.9255366467472703,
+            "micro": {
+              "f1": 0.9415538847117795,
+              "fn": 376,
+              "fp": 207,
+              "precision": 0.9577809504385071,
+              "recall": 0.9258675078864353,
+              "support": 5072,
+              "tp": 4696
+            }
+          },
+          "Consumer Goods": {
+            "documents": 552,
+            "macro_f1": 0.9215133122304532,
+            "micro": {
+              "f1": 0.9546792230723955,
+              "fn": 231,
+              "fp": 154,
+              "precision": 0.9634117367545735,
+              "recall": 0.9461035930937938,
+              "support": 4286,
+              "tp": 4055
+            }
+          },
+          "Cybersecurity": {
+            "documents": 818,
+            "macro_f1": 0.9060218139345936,
+            "micro": {
+              "f1": 0.9356904482727518,
+              "fn": 457,
+              "fp": 256,
+              "precision": 0.9529671137240492,
+              "recall": 0.919029057406095,
+              "support": 5644,
+              "tp": 5187
+            }
+          },
+          "Ecommerce": {
+            "documents": 752,
+            "macro_f1": 0.9224097273077112,
+            "micro": {
+              "f1": 0.947258782312281,
+              "fn": 350,
+              "fp": 207,
+              "precision": 0.9602610865809177,
+              "recall": 0.9346038863976084,
+              "support": 5352,
+              "tp": 5002
+            }
+          },
+          "Education": {
+            "documents": 670,
+            "macro_f1": 0.9226181272727034,
+            "micro": {
+              "f1": 0.8974240320839117,
+              "fn": 828,
+              "fp": 502,
+              "precision": 0.9205696202531646,
+              "recall": 0.875413782726452,
+              "support": 6646,
+              "tp": 5818
+            }
+          },
+          "Energy": {
+            "documents": 690,
+            "macro_f1": 0.9355624523063948,
+            "micro": {
+              "f1": 0.9573776104073948,
+              "fn": 286,
+              "fp": 212,
+              "precision": 0.963479758828596,
+              "recall": 0.9513522707943528,
+              "support": 5879,
+              "tp": 5593
+            }
+          },
+          "Entertainment": {
+            "documents": 624,
+            "macro_f1": 0.932800524193682,
+            "micro": {
+              "f1": 0.9238797316325685,
+              "fn": 573,
+              "fp": 346,
+              "precision": 0.9415836569306095,
+              "recall": 0.906829268292683,
+              "support": 6150,
+              "tp": 5577
+            }
+          },
+          "Finance": {
+            "documents": 874,
+            "macro_f1": 0.9223777199667834,
+            "micro": {
+              "f1": 0.9494657811146405,
+              "fn": 479,
+              "fp": 221,
+              "precision": 0.9674856554362219,
+              "recall": 0.9321048901488306,
+              "support": 7055,
+              "tp": 6576
+            }
+          },
+          "Government": {
+            "documents": 692,
+            "macro_f1": 0.9283762777592407,
+            "micro": {
+              "f1": 0.9334330590875094,
+              "fn": 490,
+              "fp": 222,
+              "precision": 0.9574223245109321,
+              "recall": 0.9106165632980664,
+              "support": 5482,
+              "tp": 4992
+            }
+          },
+          "Healthcare": {
+            "documents": 736,
+            "macro_f1": 0.901244287992483,
+            "micro": {
+              "f1": 0.9461333333333334,
+              "fn": 405,
+              "fp": 201,
+              "precision": 0.9636067354698533,
+              "recall": 0.929282346778418,
+              "support": 5727,
+              "tp": 5322
+            }
+          },
+          "Hospitality": {
+            "documents": 634,
+            "macro_f1": 0.9417283710367693,
+            "micro": {
+              "f1": 0.9402211133939927,
+              "fn": 393,
+              "fp": 218,
+              "precision": 0.9565996416484173,
+              "recall": 0.9243939976914197,
+              "support": 5198,
+              "tp": 4805
+            }
+          },
+          "Identity Management": {
+            "documents": 682,
+            "macro_f1": 0.9396566673947557,
+            "micro": {
+              "f1": 0.9564561327872386,
+              "fn": 263,
+              "fp": 141,
+              "precision": 0.9692005242463958,
+              "recall": 0.9440425531914893,
+              "support": 4700,
+              "tp": 4437
+            }
+          },
+          "Identity Verification Services": {
+            "documents": 758,
+            "macro_f1": 0.9546540455286675,
+            "micro": {
+              "f1": 0.9628823121844996,
+              "fn": 259,
+              "fp": 116,
+              "precision": 0.976706827309237,
+              "recall": 0.9494436853406207,
+              "support": 5123,
+              "tp": 4864
+            }
+          },
+          "Insurance": {
+            "documents": 650,
+            "macro_f1": 0.9493669513009665,
+            "micro": {
+              "f1": 0.9507186858316222,
+              "fn": 321,
+              "fp": 159,
+              "precision": 0.9667989141783253,
+              "recall": 0.9351646132094527,
+              "support": 4951,
+              "tp": 4630
+            }
+          },
+          "Legal": {
+            "documents": 628,
+            "macro_f1": 0.9232112973210694,
+            "micro": {
+              "f1": 0.9330482426834158,
+              "fn": 653,
+              "fp": 349,
+              "precision": 0.952393943527486,
+              "recall": 0.9144728225278324,
+              "support": 7635,
+              "tp": 6982
+            }
+          },
+          "Logistics": {
+            "documents": 598,
+            "macro_f1": 0.9125054897423598,
+            "micro": {
+              "f1": 0.9437297456545223,
+              "fn": 368,
+              "fp": 205,
+              "precision": 0.9590818363273453,
+              "recall": 0.9288613957084864,
+              "support": 5173,
+              "tp": 4805
+            }
+          },
+          "Manufacturing": {
+            "documents": 516,
+            "macro_f1": 0.9418695752132886,
+            "micro": {
+              "f1": 0.9510343021733438,
+              "fn": 231,
+              "fp": 143,
+              "precision": 0.9621192052980132,
+              "recall": 0.9402019156096298,
+              "support": 3863,
+              "tp": 3632
+            }
+          },
+          "Media": {
+            "documents": 662,
+            "macro_f1": 0.9422308134559203,
+            "micro": {
+              "f1": 0.9276781678469188,
+              "fn": 655,
+              "fp": 305,
+              "precision": 0.9528009904054472,
+              "recall": 0.9038461538461539,
+              "support": 6812,
+              "tp": 6157
+            }
+          },
+          "Non-Profit": {
+            "documents": 680,
+            "macro_f1": 0.9349119408011967,
+            "micro": {
+              "f1": 0.9371074593478448,
+              "fn": 444,
+              "fp": 287,
+              "precision": 0.9499389499389499,
+              "recall": 0.9246179966044142,
+              "support": 5890,
+              "tp": 5446
+            }
+          },
+          "Pharmaceuticals": {
+            "documents": 618,
+            "macro_f1": 0.9391876784356459,
+            "micro": {
+              "f1": 0.9487179487179487,
+              "fn": 359,
+              "fp": 177,
+              "precision": 0.9655306718597858,
+              "recall": 0.9324807222117736,
+              "support": 5317,
+              "tp": 4958
+            }
+          },
+          "Real Estate": {
+            "documents": 680,
+            "macro_f1": 0.928407031763291,
+            "micro": {
+              "f1": 0.9461949511700756,
+              "fn": 369,
+              "fp": 215,
+              "precision": 0.9598130841121495,
+              "recall": 0.9329578488372093,
+              "support": 5504,
+              "tp": 5135
+            }
+          },
+          "Retail": {
+            "documents": 666,
+            "macro_f1": 0.9293342191116958,
+            "micro": {
+              "f1": 0.9376895236232026,
+              "fn": 385,
+              "fp": 252,
+              "precision": 0.9500495540138751,
+              "recall": 0.9256469679412901,
+              "support": 5178,
+              "tp": 4793
+            }
+          },
+          "Technology": {
+            "documents": 788,
+            "macro_f1": 0.870570417630585,
+            "micro": {
+              "f1": 0.9226229508196722,
+              "fn": 570,
+              "fp": 374,
+              "precision": 0.9376874375208264,
+              "recall": 0.9080348499515973,
+              "support": 6198,
+              "tp": 5628
+            }
+          },
+          "Telecommunications": {
+            "documents": 686,
+            "macro_f1": 0.926678511019677,
+            "micro": {
+              "f1": 0.9410235905637745,
+              "fn": 350,
+              "fp": 240,
+              "precision": 0.9514857489387507,
+              "recall": 0.9307890053391339,
+              "support": 5057,
+              "tp": 4707
+            }
+          },
+          "Transportation": {
+            "documents": 686,
+            "macro_f1": 0.9369583630682485,
+            "micro": {
+              "f1": 0.9541302235179786,
+              "fn": 329,
+              "fp": 143,
+              "precision": 0.9716943784639747,
+              "recall": 0.9371897670866743,
+              "support": 5238,
+              "tp": 4909
+            }
+          }
+        },
+        "entity_frequency_tier": {
+          "frequent (>=1000)": {
+            "categories": 43,
+            "f1": 0.942713941695871,
+            "macro_f1": 0.9439780393071575,
+            "precision": 0.9597121919783147,
+            "recall": 0.9263073519510083,
+            "support": 155945
+          },
+          "medium (100-999)": {
+            "categories": 12,
+            "f1": 0.9250453022898248,
+            "macro_f1": 0.9211289151513542,
+            "precision": 0.9233720675290507,
+            "recall": 0.9267246121685554,
+            "support": 9089
+          }
+        },
+        "locale": {
+          "intl": {
+            "documents": 10000,
+            "macro_f1": 0.9213497017978987,
+            "micro": {
+              "f1": 0.9393275620576675,
+              "fn": 6086,
+              "fp": 3747,
+              "precision": 0.9530827406591205,
+              "recall": 0.9259637726117051,
+              "support": 82203,
+              "tp": 76117
+            }
+          },
+          "us": {
+            "documents": 10000,
+            "macro_f1": 0.9419783511545553,
+            "micro": {
+              "f1": 0.9441103034328376,
+              "fn": 6072,
+              "fp": 3016,
+              "precision": 0.96219366969602,
+              "recall": 0.9266941121077857,
+              "support": 82831,
+              "tp": 76759
+            }
+          }
+        }
+      },
+      "vocab": {
+        "char_vocab_size": 218,
+        "max_vocab_size": null,
+        "min_word_freq": 2,
+        "word_vocab_size": 85694
+      }
+    }
+  ],
+  "corpus": "Uploaded Nemotron PII Parquet pair",
+  "environment": {
+    "cuda_available": false,
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pyarrow": "25.0.1",
+    "python": "3.14.2",
+    "scikit-learn": "1.9.0",
+    "torch": "2.14.1"
+  },
+  "sha256": {
+    "test": "f5b78ee0ffe61f8b0ec7404e8572b68ec19efef25448ca8928c7c543dc86ee93",
+    "train": "54bbc5e3b0509242485106b79cbbfd5c12c843f80f9fccd253ce28ffb3d5163c"
+  },
+  "split": {
+    "excluded_train_duplicate_text_rows": 0,
+    "max_train_groups": null,
+    "seed": 42,
+    "validation_fraction": 0.2
+  },
+  "validation_alignment": {
+    "documents_with_failures": 177,
+    "outcomes": {
+      "exact": 164736,
+      "overlapping_annotation": 9,
+      "partial_boundary": 287,
+      "token_conflict": 2
+    },
+    "round_trip_micro": {
+      "f1": 0.9982275788727402,
+      "fn": 298,
+      "fp": 287,
+      "precision": 0.9982608484877865,
+      "recall": 0.9981943114752112,
+      "support": 165034,
+      "tp": 164736
+    }
+  },
+  "validation_documents": 20000
+}
