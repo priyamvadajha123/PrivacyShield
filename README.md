@@ -28,8 +28,6 @@ and 0.8215 held-out micro F1. Held-out macro F1 was 0.7708.
 
 ## BiLSTM-CRF
 
-The PyTorch BiLSTM-CRF jointly trains lowercased word embeddings, a cased character-level CNN, token orthographic features, a bidirectional LSTM, and a linear-chain CRF output layer using the same tokenizer, BIO alignment, 80k/20k UID-grouped split (seed=42), and entity scorer (src/evaluation.py). See the BiLSTM-CRF notebook, the BiLSTM-CRF protocol, and the BiLSTM-CRF dependencies for architecture details and reproduction commands.
+The PyTorch BiLSTM-CRF jointly trains lowercased word embeddings (128-dim, 50,002-token vocabulary), a single-layer bidirectional LSTM (256-dim hidden state, 0.33 dropout), a linear emission projection, and a linear-chain CRF output layer using word_preprocessing.py, label_mapping.py, the 80k/20k UID-grouped split (random_state=42), and exact entity/span evaluation in src/Evaluation/entity_metrics.py.
 
-The BiLSTM-CRF results record epoch-by-epoch validation metrics, held-out per-class scores, and subgroup breakdowns across locales, document formats, document lengths, and domains.
-
-The unrestricted 80,000-document, 3-epoch run achieved 0.9417 validation micro F1 (0.9390 macro F1) and 0.9348 held-out micro F1 (0.9549 precision, 0.9156 recall). Held-out macro F1 was 0.9392.
+Trained for 5 epochs on all 80,000 training records (max_len=256, batch_size=128, lr=0.003), it achieved 0.9487 token-aligned validation micro-F1 (0.9454 macro-F1) and 0.9439 exact character-span validation micro-F1. On the full 100,000-document held-out test set (max_len=None, 850,340 gold entities), it achieved 0.9320 micro-F1 (0.9434 precision, 0.9209 recall) and 0.9363 macro-F1, with subgroup breakdowns across domains, locales, document types, document lengths, 55 PII categories, and the 4-tier risk policy.
