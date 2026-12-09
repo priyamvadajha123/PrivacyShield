@@ -1,0 +1,17 @@
+{
+  "dataset": "Nemotron-PII",
+  "partition": "held-out test",
+  "documents": 10002,
+  "sampling": "10% stratified by domain and locale",
+  "sampling_seed": 42,
+  "models": [
+    "CRF",
+    "GLiNER-PII"
+  ],
+  "evaluation": "exact typed entity-level matching",
+  "crf_feature_set": "full",
+  "gliner_model": "knowledgator/gliner-pii-base-v1.0",
+  "gliner_threshold": 0.5,
+  "gliner_chunk_size_chars": 700,
+  "gliner_chunk_overlap_chars": 150
+}
