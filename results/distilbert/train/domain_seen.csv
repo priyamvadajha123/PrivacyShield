@@ -1,0 +1,2 @@
+Group,Documents,Gold_Entities,Precision,Recall,Micro_F1,Macro_F1,TP,FP,FN
+Seen in training,80000,660422,0.9704,0.9693,0.9699,0.9717,640141,19519,20281
