@@ -1,0 +1,39 @@
+Example,Detected_Text,Label,Risk
+1. Personal and financial details,Sarah,first_name,Medium
+1. Personal and financial details,Johnson,last_name,Medium
+1. Personal and financial details,sarah.johnson@example.com,email,Medium
+1. Personal and financial details,123-45-6789,ssn,Critical
+1. Personal and financial details,9876543210,account_number,High
+1. Personal and financial details,4111 1111 1111 1111,credit_debit_card,High
+2. SSN vs tax ID,John,first_name,Medium
+2. SSN vs tax ID,Smith,last_name,Medium
+2. SSN vs tax ID,123-45-6789,ssn,Critical
+2. SSN vs tax ID,12-3456789,tax_id,High
+3. Credentials in sentences,john_smith92,user_name,Medium
+3. Credentials in sentences,SecurePass123!,password,Critical
+3. Credentials in sentences,sk_test_1234567890abcdef,api_key,Critical
+3. Credentials in sentences,4829,pin,Critical
+4. Simplified credentials,SecurePass123,password,Critical
+4. Simplified credentials,abcdef1234567890,api_key,Critical
+4. Simplified credentials,4829,pin,Critical
+"5. Names, location, DOB, contact",Emma,first_name,Medium
+"5. Names, location, DOB, contact",Wilson,last_name,Medium
+"5. Names, location, DOB, contact",Boston,city,Low
+"5. Names, location, DOB, contact",March,date_of_birth,Medium
+"5. Names, location, DOB, contact","15,",date,Low
+"5. Names, location, DOB, contact",1995,date_of_birth,Medium
+"5. Names, location, DOB, contact",emma.wilson@example.com,email,Medium
+"5. Names, location, DOB, contact",617-555-0123,phone_number,Medium
+6. Employee form,Michael,first_name,Medium
+6. Employee form,Anderson,last_name,Medium
+6. Employee form,08/22/1998,date_of_birth,Medium
+6. Employee form,michael.anderson@example.com,email,Medium
+6. Employee form,617-555-0198,phone_number,Medium
+6. Employee form,EMP-10245,employee_id,Medium
+6. Employee form,Boston,city,Low
+7. JSON record,Olivia,first_name,Medium
+7. JSON record,Martinez,last_name,Medium
+7. JSON record,olivia.martinez@example.com,email,Medium
+7. JSON record,415-555-0136,phone_number,Medium
+7. JSON record,987-65-4321,ssn,Critical
+7. JSON record,San Francisco,city,Low

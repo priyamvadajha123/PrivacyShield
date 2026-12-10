@@ -1,0 +1,46 @@
+Example,Original,Redacted
+1. Personal and financial details,My name is Sarah Johnson. My email is sarah.johnson@example.com. My SSN is 123-45-6789. My bank account number is 9876543210. My credit card number is 4111 1111 1111 1111.,My name is [FIRST_NAME] [LAST_NAME]. My email is [EMAIL]. My SSN is [SSN]. My bank account number is [ACCOUNT_NUMBER]. My credit card number is [CREDIT_DEBIT_CARD].
+2. SSN vs tax ID,John Smith provided his Social Security Number 123-45-6789 for identity verification. His company's Tax Identification Number is 12-3456789.,[FIRST_NAME] [LAST_NAME] provided his Social Security Number [SSN] for identity verification. His company's Tax Identification Number is [TAX_ID].
+3. Credentials in sentences,The employee's username is john_smith92. His password is SecurePass123! The application API key is sk_test_1234567890abcdef. His PIN is 4829.,The employee's username is [USER_NAME]. His password is [PASSWORD] The application API key is [API_KEY]. His PIN is [PIN].
+4. Simplified credentials,The password is SecurePass123. The API key is abcdef1234567890. The security PIN is 4829.,The password is [PASSWORD]. The API key is [API_KEY]. The security PIN is [PIN].
+"5. Names, location, DOB, contact","Emma Wilson lives in Boston and works at ABC Technologies. She was born on March 15, 1995. Her email address is emma.wilson@example.com, and her phone number is 617-555-0123.","[FIRST_NAME] [LAST_NAME] lives in [CITY] and works at ABC Technologies. She was born on [DATE_OF_BIRTH] [DATE] [DATE_OF_BIRTH]. Her email address is [EMAIL], and her phone number is [PHONE_NUMBER]."
+6. Employee form,"
+EMPLOYEE INFORMATION FORM
+
+Full Name: Michael Anderson
+Date of Birth: 08/22/1998
+Email: michael.anderson@example.com
+Phone: 617-555-0198
+Employee ID: EMP-10245
+Department: Finance
+City: Boston
+","
+EMPLOYEE INFORMATION FORM
+
+Full Name: [FIRST_NAME] [LAST_NAME]
+Date of Birth: [DATE_OF_BIRTH]
+Email: [EMAIL]
+Phone: [PHONE_NUMBER]
+Employee ID: [EMPLOYEE_ID]
+Department: Finance
+City: [CITY]
+"
+7. JSON record,"
+{
+    ""first_name"": ""Olivia"",
+    ""last_name"": ""Martinez"",
+    ""email"": ""olivia.martinez@example.com"",
+    ""phone_number"": ""415-555-0136"",
+    ""ssn"": ""987-65-4321"",
+    ""city"": ""San Francisco""
+}
+","
+{
+    ""first_name"": ""[FIRST_NAME]"",
+    ""last_name"": ""[LAST_NAME]"",
+    ""email"": ""[EMAIL]"",
+    ""phone_number"": ""[PHONE_NUMBER]"",
+    ""ssn"": ""[SSN]"",
+    ""city"": ""[CITY]""
+}
+"
