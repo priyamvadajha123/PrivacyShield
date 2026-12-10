@@ -1,3 +1,0 @@
-Group,Documents,Gold_Entities,Precision,Recall,Micro_F1,Macro_F1,TP,FP,FN
-unstructured,10184,72509,0.9805,0.9796,0.9801,0.9788,71031,1412,1478
-structured,9816,93402,0.9608,0.9614,0.9611,0.9628,89797,3668,3605
