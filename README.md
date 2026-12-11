@@ -35,3 +35,8 @@ Trained for 5 epochs on all 80,000 training records (max_len=256, batch_size=128
 ## DistilBERT
 
 The DistilBERT model fine-tunes a pretrained transformer language model with a token-classification layer on top, using the same label mapping, 80k/20k UID-grouped split (random_state=42), and exact entity/span evaluation as the BiLSTM-CRF. Fine-tuned for 3 epochs on all 80,000 training records, it achieved 0.9546 token-aligned validation micro-F1 and 0.9532 exact character-span validation micro-F1 (0.9520 macro-F1). On the full 100,000-document held-out test set (850,340 gold entities), it achieved 0.9509 micro-F1 (0.9518 precision, 0.9501 recall) and 0.9530 macro-F1, with subgroup breakdowns across domains, locales, document types, document lengths, 55 PII categories, and the 4-tier risk policy.
+
+## GLiNER-PII (Pretrained External Benchmark)
+We used the pretrained knowledgator/gliner-pii-base-v1.0 model as a baseline to detect 55 PII/PHI categories. Long documents were split into overlapping chunks to avoid missing information, and predictions were matched to Nemotron-PII categories and evaluated using exact character spans.
+
+On the 10,002-document test subset (85,604 entities), GLiNER achieved 0.6948 micro-F1, with 0.8091 precision and 0.6088 recall. It performed below CRF (0.8071), BiLSTM-CRF (0.9333), and fine-tuned DistilBERT (0.9517). Performance also decreased on longer documents, with lower detection rates for Critical-risk entities (57.35% missed). These results show that models trained specifically on Nemotron-PII perform better than the pretrained GLiNER baseline.
